@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RetroDepot · Versiones anteriores de Steam</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Overlay móvil -->
+    <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+    <!-- Barra lateral -->
+    <aside id="sidebar" class="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#13263a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+            <path d="M18 8.5L26.5 13.2V22.8L18 27.5L9.5 22.8V13.2L18 8.5Z" stroke="#38bdf8" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9.5 13.2L18 18L26.5 13.2M18 18V27.5" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1.4"/>
+            <path d="M14.2 14.5H11.2V11.5" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11.6 14.1C12.7 12.1 15.1 10.8 18 10.8C20.5 10.8 22.7 11.9 24 13.6" stroke="#34d399" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">RetroDepot</span>
+          <span class="brand-tag">STEAM ARCHIVE TOOL</span>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Cerrar menú">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group-label">PRINCIPAL</div>
+        <button class="nav-item active" data-view="explore">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span>Explorar y Depots</span>
+        </button>
+        <button class="nav-item" data-view="library">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6.5A2.5 2.5 0 016.5 4H12v16H6.5A2.5 2.5 0 014 17.5v-11z"/><path d="M20 6.5A2.5 2.5 0 0017.5 4H12v16h5.5a2.5 2.5 0 002.5-2.5v-11z"/></svg>
+          <span>Mi Biblioteca</span>
+          <span id="navLibraryBadge" class="nav-badge emerald" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="catalog">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>
+          <span>Catálogo y Códigos</span>
+          <span id="navCatalogBadge" class="nav-badge muted" title="204.134 juegos de Steam indexados · 1.126 con versiones precargadas">204k</span>
+        </button>
+        <button class="nav-item" data-view="queue">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span>Cola y Scripts</span>
+          <span id="navQueueBadge" class="nav-badge" hidden>0</span>
+        </button>
+        <button class="nav-item" data-view="profiles">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14a1 1 0 011 1v15l-8-4.5L4 20V5a1 1 0 011-1z"/></svg>
+          <span>Mis Perfiles</span>
+          <span id="navProfilesBadge" class="nav-badge muted">3</span>
+        </button>
+
+        <div class="nav-group-label">UTILIDADES</div>
+        <button class="nav-item" data-view="acf">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          <span>Protección ACF</span>
+        </button>
+        <button class="nav-item" data-view="guides">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 014.8.8c0 1.7-2.3 2.1-2.3 3.7"/><circle cx="12" cy="17.5" r=".7" fill="currentColor"/></svg>
+          <span>No en Steam / Guías</span>
+        </button>
+        <button class="nav-item" data-view="desktop">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <span>App de Escritorio</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="trust-card">
+          <div class="trust-row">
+            <span class="status-dot ok"></span>
+            <strong>Solo juegos con licencia</strong>
+          </div>
+          <p>Usa los protocolos oficiales de Valve (<code>download_depot</code> y <code>SteamRE/DepotDownloader</code>). Nunca guarda contraseñas ni descarga copias pirateadas.</p>
+          <div class="trust-meta" id="ddVersionChip">DepotDownloader · v3.4.0</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Abrir menú">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <h1 id="topbarTitle" class="topbar-title">Explorar y Depots</h1>
+        </div>
+        <div class="topbar-right">
+          <button id="legalInfoBtn" class="pill-btn subtle" title="Información legal y de seguridad">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/></svg>
+            <span>Uso oficial · Sin DRM bypass</span>
+          </button>
+          <button id="topbarQueueBtn" class="pill-btn accent">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 19h16"/></svg>
+            <span>Cola (<strong id="topbarQueueCount">0</strong>)</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ================= VISTA 1: EXPLORAR Y DEPOTS ================= -->
+        <section id="view-explore" class="view active">
+          <!-- Aviso breve descartable -->
+          <div id="introNotice" class="notice-strip">
+            <div class="notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </div>
+            <div class="notice-body">
+              <strong>¿Cómo funciona?</strong> Aunque Steam solo muestra la última versión en su menú normal, suele conservar los parches antiguos (<em>depots y manifests</em>) en sus servidores — incluidos juegos retirados que ya tengas en tu biblioteca. Busca cualquier título o pega su <strong>AppID</strong> para obtener comandos y scripts listos para tu cuenta de Steam.
+            </div>
+            <button id="dismissNoticeBtn" class="icon-btn" aria-label="Ocultar aviso">
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+
+          <!-- Buscador principal -->
+          <div class="search-panel">
+            <div class="search-box-wrap">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                <input
+                  id="searchInput"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Busca por nombre (ej. Stardew Valley), AppID (ej. 50300) o URL de Steam / SteamDB..."
+                  aria-label="Buscar juego de Steam"
+                />
+                <kbd class="kbd-hint">/</kbd>
+                <button id="searchBtn" class="btn primary">Buscar</button>
+              </div>
+              <div id="searchDropdown" class="search-dropdown" hidden></div>
+            </div>
+
+            <div class="quick-chips">
+              <span class="chips-label">Ejemplos rápidos:</span>
+              <button class="chip" data-appid="105600">Terraria <small>1.4.5.1 · 19 ver.</small></button>
+              <button class="chip" data-appid="945360">Among Us <small>2021.6.30s · 103 ver.</small></button>
+              <button class="chip" data-appid="1966720">Lethal Company <small>24 ver.</small></button>
+              <button class="chip" data-appid="322170">Geometry Dash <small>2.02–2.2074</small></button>
+              <button class="chip" data-appid="1245620">ELDEN RING <small>9 ver.</small></button>
+              <button class="chip" data-appid="367520">Hollow Knight <small>9 ver.</small></button>
+              <button class="chip" data-appid="1091500">Cyberpunk 2077 <small>2.12–2.31</small></button>
+              <button class="chip" data-appid="271590">GTA V <small>Legacy</small></button>
+              <button class="chip" data-appid="489830">Skyrim SE <small>1.5.97 / 1.6.640</small></button>
+              <button class="chip" data-appid="892970">Valheim <small>código beta</small></button>
+              <button class="chip delisted" data-appid="50300">Spec Ops <small>retirado</small></button>
+              <button class="chip chip-more" id="openCatalogFromChipsBtn">Ver los 204.134 juegos →</button>
+            </div>
+          </div>
+
+          <!-- Importador rápido desde SteamDB -->
+          <div class="paste-bar">
+            <div class="paste-label">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+              <span>Importar rápido</span>
+            </div>
+            <input
+              id="pasteInput"
+              type="text"
+              placeholder="Pega un comando (download_depot 489830 489831 366078...), comando DepotDownloader o enlace de SteamDB..."
+            />
+            <button id="pasteParseBtn" class="btn ghost sm">Detectar y añadir</button>
+            <button id="openBatchModalBtn" class="btn ghost sm" title="Pegar varias líneas a la vez">Lote multi-línea</button>
+          </div>
+
+          <!-- Estado de carga / error -->
+          <div id="appLoader" class="loader-card" hidden>
+            <div class="spinner"></div>
+            <div>
+              <strong>Consultando metadatos de Steam PICS...</strong>
+              <p class="muted">Obteniendo ramas, depots, tamaños y manifests públicos.</p>
+            </div>
+          </div>
+
+          <div id="appError" class="error-card" hidden></div>
+
+          <!-- Contenido del juego cargado -->
+          <div id="appContent" hidden>
+            <!-- Hero del juego -->
+            <article class="game-hero" id="gameHero">
+              <div class="game-hero-bg" id="gameHeroBg"></div>
+              <div class="game-hero-inner">
+                <div class="game-cover-wrap">
+                  <img id="gameCover" src="" alt="Portada del juego" />
+                  <span id="gameStoreBadge" class="store-badge"></span>
+                </div>
+                <div class="game-meta">
+                  <div class="game-title-row">
+                    <h2 id="gameTitle">—</h2>
+                    <button id="copyAppIdBtn" class="mono-pill copyable" title="Copiar AppID">AppID: <span id="gameAppId">—</span></button>
+                    <button id="toggleOwnedHeroBtn" type="button" class="owned-hero-btn" title="Añadir o quitar de Mi Biblioteca">+ Lo tengo</button>
+                  </div>
+                  <p id="gameSubline" class="game-subline"></p>
+                  <p id="gameDesc" class="game-desc"></p>
+                  <div class="game-tags" id="gameTags"></div>
+                  <div class="game-links" id="gameLinks"></div>
+                </div>
+                <div class="game-stats">
+                  <div class="stat-box">
+                    <span class="stat-val" id="statBranches">0</span>
+                    <span class="stat-lbl">Ramas totales</span>
+                  </div>
+                  <div class="stat-box accent">
+                    <span class="stat-val" id="statLegacy">0</span>
+                    <span class="stat-lbl">Ver. anteriores</span>
+                  </div>
+                  <div class="stat-box">
+                    <span class="stat-val" id="statDepots">0</span>
+                    <span class="stat-lbl">Depots reales</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ramas / Versiones -->
+            <section class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>1. Ramas y versiones en Steam</h3>
+                  <p class="panel-sub">Al elegir una rama se actualizan automáticamente los <code>ManifestID</code> y tamaños de cada depot.</p>
+                </div>
+                <div class="panel-actions">
+                  <input id="branchFilterInput" class="input-sm" type="text" placeholder="Filtrar ramas..." hidden />
+                  <button id="addWholeBranchBtn" class="btn ghost sm">
+                    + Añadir rama <span id="activeBranchLabel" class="mono">public</span> completa
+                  </button>
+                </div>
+              </div>
+
+              <div id="branchesGrid" class="branches-grid"></div>
+              <div id="betaCodesBanner" class="beta-codes-inline" hidden></div>
+              <div id="noLegacyCallout" class="inline-callout" hidden>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18.4A2 2 0 003.5 21h17a2 2 0 001.7-2.6L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+                <div>
+                  <strong>Este juego solo expone la rama <code>public</code> en Steam.</strong>
+                  <span>Para descargar una versión anterior, pulsa <em>Historial ↗</em> en el depot deseado de la tabla de abajo, copia el <code>ManifestID</code> de la fecha que necesites en SteamDB y pégalo directamente en la casilla.</span>
+                </div>
+                <a id="noLegacySteamDbLink" class="btn ghost sm" target="_blank" rel="noopener noreferrer">Abrir SteamDB ↗</a>
+              </div>
+            </section>
+
+            <!-- Versiones históricas (ManifestIDs verificados + personalizadas) -->
+            <section class="panel-card" id="historicalPanel">
+              <div class="panel-head wrap">
+                <div>
+                  <h3>2. Versiones históricas anteriores (no visibles en Steam) <span id="histCountPill" class="count-pill">0</span></h3>
+                  <p class="panel-sub">Manifiestos verificados en SteamDB y versiones guardadas por ti. Pulsa una versión para rellenar su <code>ManifestID</code> o <strong>Descargar →</strong> para generar el script al instante.</p>
+                </div>
+                <div class="panel-actions">
+                  <input id="histFilterInput" class="input-sm" type="text" placeholder="Buscar versión (ej. 2021.6.30)..." />
+                  <button id="openFindVersionGuideBtn" class="btn guide-pill sm" title="Guía visual paso a paso para encontrar versiones que no aparecen">? ¿Cómo buscar una versión?</button>
+                  <button id="openAddVersionBtn" class="btn ghost sm">+ Añadir versión</button>
+                  <button id="openBulkVersionBtn" class="btn ghost sm" title="Pegar una guía o tabla entera de SteamDB con muchas versiones">Importar lista</button>
+                  <a id="histSteamDbLink" class="btn ghost sm" target="_blank" rel="noopener noreferrer">Ver todas en SteamDB ↗</a>
+                </div>
+              </div>
+              <div id="histWebSearchBar" class="web-search-bar">
+                <span class="wsb-label">¿No está la versión que buscas?</span>
+                <a id="wsbSteamDb" class="wsb-link" target="_blank" rel="noopener noreferrer">SteamDB Depots ↗</a>
+                <a id="wsbPatchnotes" class="wsb-link" target="_blank" rel="noopener noreferrer">Notas de parche ↗</a>
+                <a id="wsbGuides" class="wsb-link" target="_blank" rel="noopener noreferrer">Guías Steam ↗</a>
+                <a id="wsbGoogle" class="wsb-link" target="_blank" rel="noopener noreferrer">Google: download_depot ↗</a>
+                <a id="wsbGithub" class="wsb-link" target="_blank" rel="noopener noreferrer">GitHub (listas mods) ↗</a>
+                <a id="wsbSpeedrun" class="wsb-link" target="_blank" rel="noopener noreferrer">Speedrun.com ↗</a>
+                <button type="button" id="wsbGuideBtn" class="wsb-guide-btn">Guía paso a paso →</button>
+              </div>
+              <div id="histGrid" class="hist-grid"></div>
+            </section>
+
+            <!-- Tabla de Depots -->
+            <section class="panel-card">
+              <div class="panel-head wrap">
+                <div>
+                  <h3>3. Depots y ManifestIDs <span id="depotCountPill" class="count-pill">0</span></h3>
+                  <p class="panel-sub">Marca los depots que necesitas (sistema operativo + idioma) o pega un <code>ManifestID</code> histórico de SteamDB.</p>
+                </div>
+                <div class="filter-bar">
+                  <div class="segmented" id="osFilterGroup" role="group" aria-label="Filtrar por sistema operativo">
+                    <button class="seg-btn active" data-os="all">Todos</button>
+                    <button class="seg-btn" data-os="windows">Windows</button>
+                    <button class="seg-btn" data-os="linux">Linux</button>
+                    <button class="seg-btn" data-os="macos">macOS</button>
+                    <button class="seg-btn" data-os="common">Común</button>
+                  </div>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="toggleRedist" />
+                    <span>Redistribuibles</span>
+                  </label>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="toggleSpanishOnly" />
+                    <span>Ocultar otros idiomas</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="depot-table">
+                  <thead>
+                    <tr>
+                      <th class="col-check"><input type="checkbox" id="selectAllDepots" aria-label="Seleccionar todos los depots visibles" /></th>
+                      <th>DepotID</th>
+                      <th>Contenido / Idioma</th>
+                      <th>SO</th>
+                      <th class="num">Descarga</th>
+                      <th class="num">En disco</th>
+                      <th>ManifestID (editable)</th>
+                      <th class="col-act">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="depotsTbody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <!-- Barra flotante de selección -->
+          <div id="selectionBar" class="selection-bar" hidden>
+            <div class="selection-info">
+              <strong id="selCountText">0 depots seleccionados</strong>
+              <span id="selSizeText" class="muted"></span>
+            </div>
+            <div class="selection-actions">
+              <button id="clearSelectionBtn" class="btn ghost sm">Limpiar</button>
+              <button id="addSelectedBtn" class="btn primary sm">+ Añadir a la cola</button>
+              <button id="addSelectedGoBtn" class="btn emerald sm">Añadir e ir a Scripts →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 2: COLA Y SCRIPTS ================= -->
+        <section id="view-queue" class="view">
+          <div class="queue-layout">
+            <!-- Columna izquierda: cola + opciones -->
+            <div class="queue-col">
+              <section class="panel-card">
+                <div class="panel-head wrap">
+                  <div>
+                    <h3>Cola de descarga <span id="queueCountPill" class="count-pill">0</span></h3>
+                    <p class="panel-sub" id="queueSummarySub">Sin elementos añadidos todavía.</p>
+                  </div>
+                  <div class="panel-actions">
+                    <button id="openManualModalBtn" class="btn ghost sm">+ Entrada manual</button>
+                    <button id="openSaveProfileBtn" class="btn ghost sm" disabled>Guardar perfil</button>
+                    <button id="clearQueueBtn" class="btn danger-ghost sm" disabled>Vaciar</button>
+                  </div>
+                </div>
+                <div id="queueList" class="queue-list"></div>
+              </section>
+
+              <section class="panel-card">
+                <div class="panel-head">
+                  <div>
+                    <h3>Configuración del descargador</h3>
+                    <p class="panel-sub">Recomendamos <strong>Cuenta guardada</strong>: crea <code>C:\Games\RetroDepot\cuenta_steam.cfg</code> (sin contraseña) para escanear el QR <strong>una sola vez</strong> y no volver a pedirlo.</p>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field full">
+                    <label>Autenticación en Steam</label>
+                    <div class="radio-cards four" id="authModeGroup">
+                      <label class="radio-card active">
+                        <input type="radio" name="authMode" value="saved" checked />
+                        <span class="rc-title">Cuenta guardada <em class="tag-rec">Sin repetir QR</em></span>
+                        <span class="rc-desc">Crea <code>cuenta_steam.cfg</code> en tu carpeta de descarga. QR solo la 1.ª vez.</span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="authMode" value="qr" />
+                        <span class="rc-title">QR cada vez (<code>-qr</code>)</span>
+                        <span class="rc-desc">Ideal en un PC ajeno o compartido.</span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="authMode" value="username" />
+                        <span class="rc-title">Usuario (<code>-username</code>)</span>
+                        <span class="rc-desc">Contraseña oculta al ejecutar; nunca se guarda.</span>
+                      </label>
+                      <label class="radio-card">
+                        <input type="radio" name="authMode" value="anonymous" />
+                        <span class="rc-title">Anónimo</span>
+                        <span class="rc-desc">Solo apps gratuitas / servidores dedicados.</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-field full" id="savedAccountCallout">
+                    <div class="saved-cfg-box">
+                      <div class="saved-cfg-info">
+                        <strong>Archivo automático: <code id="savedCfgPathPreview">C:\Games\RetroDepot\cuenta_steam.cfg</code></strong>
+                        <span>Al ejecutar cualquier script (<code>.bat</code> / <code>.ps1</code> / <code>.sh</code>), guarda únicamente tu <strong>usuario de Steam</strong> (en minúsculas) y usa un único <code>DepotDownloader.exe</code> compartido en <code>depotdownloader_bin\</code> para reutilizar el <strong>token oficial revocable</strong> de Valve (<code>account.config</code>). <strong>Jamás guarda tu contraseña.</strong></span>
+                      </div>
+                      <a id="downloadAccountSetupBtn" href="/api/download/account-setup-bat" class="btn emerald sm" download="Configurar_Cuenta_Steam.bat">
+                        Descargar Configurar_Cuenta_Steam.bat
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="form-field full" id="usernameFieldWrap">
+                    <label for="optUsername" id="optUsernameLabel">Usuario de Steam (opcional aquí — si lo dejas vacío, el script te lo pide 1 vez y lo guarda en <code>cuenta_steam.cfg</code>)</label>
+                    <input id="optUsername" type="text" placeholder="ej. mi_usuario_steam (nombre de inicio de sesión, NO apodo ni correo)" autocomplete="off" />
+                    <small class="field-hint">Por seguridad RetroDepot jamás incluye el parámetro <code>-password</code> ni guarda contraseñas en texto plano.</small>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="optOutWin">Carpeta de descarga (Windows)</label>
+                    <input id="optOutWin" type="text" value="C:\Games\RetroDepot" class="mono-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="optOutUnix">Carpeta de descarga (Linux / Deck / Mac)</label>
+                    <input id="optOutUnix" type="text" value="~/Games/RetroDepot" class="mono-input" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="optSteamWin">Ruta de Steam (Windows)</label>
+                    <input id="optSteamWin" type="text" value="C:\Program Files (x86)\Steam" class="mono-input" />
+                  </div>
+                  <div class="form-field">
+                    <label for="optSteamUnix">Ruta de Steam (Linux / Steam Deck)</label>
+                    <input id="optSteamUnix" type="text" value="~/.local/share/Steam" class="mono-input" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="optMaxDl">Descargas simultáneas (<code>-max-downloads</code>): <strong id="optMaxDlVal">8</strong></label>
+                    <input id="optMaxDl" type="range" min="1" max="16" value="8" />
+                  </div>
+
+                  <div class="form-field">
+                    <label for="optBranchOs">SO para descargas de rama (<code>-os</code>)</label>
+                    <select id="optBranchOs">
+                      <option value="">Automático (el de tu equipo)</option>
+                      <option value="windows">Windows</option>
+                      <option value="linux">Linux</option>
+                      <option value="macos">macOS</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="optBranchArch">Arquitectura (<code>-osarch</code>)</label>
+                    <select id="optBranchArch">
+                      <option value="">Automática</option>
+                      <option value="64">64-bit</option>
+                      <option value="32">32-bit (versiones muy antiguas)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="optBranchLang">Idioma de rama (<code>-language</code>)</label>
+                    <select id="optBranchLang">
+                      <option value="">Por defecto (english)</option>
+                      <option value="spanish">Español (España)</option>
+                      <option value="latam">Español (Latam)</option>
+                      <option value="english">Inglés</option>
+                      <option value="french">Francés</option>
+                      <option value="german">Alemán</option>
+                      <option value="italian">Italiano</option>
+                      <option value="portuguese">Portugués</option>
+                      <option value="brazilian">Portugués (BR)</option>
+                      <option value="japanese">Japonés</option>
+                      <option value="russian">Ruso</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field full">
+                    <label for="optBranchPwd">Clave de rama beta privada (<code>-branchpassword</code>, opcional)</label>
+                    <input id="optBranchPwd" type="text" class="mono-input" placeholder="Solo si el desarrollador exige un código beta público en Steam (NO es tu contraseña de cuenta)" autocomplete="off" />
+                  </div>
+
+                  <div class="form-field full">
+                    <label>Opciones del script</label>
+                    <div class="checks-grid">
+                      <label class="check-item"><input type="checkbox" id="optCombine" checked /><span>Combinar depots del mismo juego</span></label>
+                      <label class="check-item"><input type="checkbox" id="optValidate" checked /><span>Verificar integridad (<code>-validate</code>)</span></label>
+                      <label class="check-item"><input type="checkbox" id="optRemember" checked /><span>Recordar token de sesión</span></label>
+                      <label class="check-item"><input type="checkbox" id="optAutoDd" checked /><span>Auto-descargar DepotDownloader oficial</span></label>
+                      <label class="check-item"><input type="checkbox" id="optBackup" checked /><span>Ofrecer copia de seguridad al aplicar</span></label>
+                      <label class="check-item"><input type="checkbox" id="optLockAcf" checked /><span>Ofrecer bloqueo <code>.acf</code> solo lectura</span></label>
+                      <label class="check-item"><input type="checkbox" id="optAllArchs" /><span>Todas las arquitecturas (<code>-all-archs</code>)</span></label>
+                      <label class="check-item"><input type="checkbox" id="optAllLangs" /><span>Todos los idiomas (<code>-all-languages</code>)</span></label>
+                      <label class="check-item"><input type="checkbox" id="optAllPlats" /><span>Todas las plataformas (<code>-all-platforms</code>)</span></label>
+                      <label class="check-item" id="optNoMobileWrap" hidden><input type="checkbox" id="optNoMobile" /><span>Código 2FA manual (<code>-no-mobile</code>)</span></label>
+                      <label class="check-item"><input type="checkbox" id="optManifestOnly" /><span>Solo manifiesto (<code>-manifest-only</code>)</span></label>
+                    </div>
+                  </div>
+
+                  <details class="form-field full details-box">
+                    <summary>Filtro avanzado de archivos (<code>-filelist</code>) — opcional</summary>
+                    <p class="muted sm-p">Útil para descargar solo un ejecutable o archivos concretos en lugar de todo el juego (una ruta o <code>regex:...</code> por línea).</p>
+                    <textarea id="optFilelist" rows="3" class="mono-input" placeholder="Ejemplo:&#10;SkyrimSE.exe&#10;regex:^Data/.*\.esm$"></textarea>
+                  </details>
+                </div>
+              </section>
+            </div>
+
+            <!-- Columna derecha: preview y descargas -->
+            <div class="output-col">
+              <section class="panel-card sticky-panel">
+                <div class="panel-head wrap">
+                  <div>
+                    <h3>Comandos y scripts generados</h3>
+                    <p class="panel-sub" id="scriptMetaSub">Listos para copiar o descargar.</p>
+                  </div>
+                  <div class="panel-actions">
+                    <button id="copyScriptBtn" class="btn ghost sm" disabled>Copiar</button>
+                    <button id="downloadScriptBtn" class="btn primary sm" disabled>Descargar archivo</button>
+                  </div>
+                </div>
+
+                <div class="script-tabs" id="scriptTabs" role="tablist">
+                  <button class="stab active" data-fmt="ps1">PowerShell (.ps1) ★</button>
+                  <button class="stab" data-fmt="bat">Windows (.bat)</button>
+                  <button class="stab" data-fmt="sh">Linux / Deck / Mac (.sh)</button>
+                  <button class="stab" data-fmt="quick">Comando rápido</button>
+                  <button class="stab" data-fmt="console">Consola Steam</button>
+                  <button class="stab" data-fmt="undo_bat">Deshacer (.bat)</button>
+                  <button class="stab" data-fmt="undo_sh">Deshacer (.sh)</button>
+                </div>
+
+                <div id="consoleCallout" class="console-callout" hidden>
+                  <div>
+                    <strong>Consola integrada de Steam</strong>
+                    <p>Abre la consola en tu cliente de Steam y pega los comandos de abajo. Los archivos se guardan en <code>steamapps/content/app_&lt;ID&gt;/depot_&lt;ID&gt;</code> (sin barra de progreso). Si falla por <em>manifest request code</em>, usa las pestañas de <strong>DepotDownloader</strong>.</p>
+                  </div>
+                  <a href="steam://open/console" class="btn primary sm">Abrir consola de Steam ↗</a>
+                </div>
+
+                <div id="scriptWarnings" class="warnings-box" hidden></div>
+
+                <div class="code-viewer-wrap">
+                  <div class="code-toolbar">
+                    <span id="codeFilename" class="mono muted">retrodepot_descarga.ps1</span>
+                    <span id="codeLines" class="mono muted">0 líneas</span>
+                  </div>
+                  <pre id="scriptPreview" class="code-viewer"><code># Añade al menos un depot o rama desde "Explorar y Depots" para generar tus scripts.</code></pre>
+                </div>
+
+                <div class="quick-dl-strip">
+                  <span class="muted">Descarga rápida:</span>
+                  <button class="link-btn" data-quickdl="ps1">.ps1</button>
+                  <button class="link-btn" data-quickdl="bat">.bat</button>
+                  <button class="link-btn" data-quickdl="sh">.sh</button>
+                  <button class="link-btn" data-quickdl="undo_bat">undo.bat</button>
+                  <button class="link-btn" data-quickdl="undo_sh">undo.sh</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 1A: MI BIBLIOTECA STEAM ================= -->
+        <section id="view-library" class="view">
+          <div class="catalog-stats-row" id="libStatsRow">
+            <div class="stat-pill"><strong id="libStatTotal">0</strong><span>Juegos en tu biblioteca</span></div>
+            <div class="stat-pill ok"><strong id="libStatInstalled">0</strong><span>Instalados en disco</span></div>
+            <div class="stat-pill ok"><strong id="libStatVersions">0</strong><span>Con versiones antiguas listas</span></div>
+            <div class="stat-pill warn"><strong id="libStatLocked">0</strong><span>Con <code>.acf</code> protegido</span></div>
+          </div>
+
+          <section class="panel-card">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Detectar los juegos de tu cuenta de Steam</h3>
+                <p class="panel-sub">Cruce automático con los <strong>1.126 juegos con versiones precargadas</strong> y el índice de <strong>204.134 juegos de Steam</strong>. <strong>Sin contraseñas</strong> y 100 % oficial.</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="libQuickScanBtn" class="btn emerald sm">Detectar Steam en este PC</button>
+                <button type="button" id="libClearBtn" class="btn ghost sm" hidden>Vaciar lista</button>
+              </div>
+            </div>
+
+            <div class="cat-mode-tabs" role="tablist" aria-label="Método de detección">
+              <button type="button" class="cat-mode-tab active" data-lib-method="local" role="tab" aria-selected="true">
+                1. Auto-detectar PC <span class="count-pill">Sin clave</span>
+              </button>
+              <button type="button" class="cat-mode-tab" data-lib-method="files" role="tab" aria-selected="false">
+                2. Subir archivos / carpeta Steam <span class="count-pill">Funciona online</span>
+              </button>
+              <button type="button" class="cat-mode-tab" data-lib-method="api" role="tab" aria-selected="false">
+                3. Cuenta Steam (Web API) <span class="count-pill">Incl. no instalados</span>
+              </button>
+            </div>
+
+            <!-- MÉTODO 1: AUTO-DETECCIÓN LOCAL -->
+            <div id="libMethodLocal" class="lib-method-pane">
+              <div id="libEnvBanner" class="lib-env-banner"></div>
+              <div class="lib-local-form">
+                <input id="libCustomDirsInput" class="input-sm" type="text" placeholder="Ruta extra opcional (ej. D:\SteamLibrary o E:\Games\Steam)" />
+                <label class="toggle-inline">
+                  <input type="checkbox" id="libIncludeLocalConfig" checked />
+                  <span>Incluir historial jugado (<code>localconfig.vdf</code>)</span>
+                </label>
+                <button type="button" id="libScanLocalBtn" class="btn primary sm">Escanear ahora</button>
+              </div>
+              <p class="muted sm-p" style="margin-top:8px;">Lee únicamente el registro de Windows / rutas estándar de Steam, <code>libraryfolders.vdf</code>, <code>appmanifest_*.acf</code> y (opcional) los IDs numéricos jugados en <code>localconfig.vdf</code>. Nunca lee contraseñas ni tokens.</p>
+            </div>
+
+            <!-- MÉTODO 2: SUBIR ARCHIVOS O CARPETA DESDE EL NAVEGADOR -->
+            <div id="libMethodFiles" class="lib-method-pane" hidden>
+              <div id="libDropZone" class="lib-dropzone">
+                <div class="lib-dz-icon">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+                </div>
+                <div class="lib-dz-text">
+                  <strong>Arrastra aquí tus archivos de Steam o elige tu carpeta <code>steamapps</code></strong>
+                  <span>Acepta <code>libraryfolders.vdf</code>, <code>appmanifest_*.acf</code>, <code>localconfig.vdf</code>, JSON (<code>GetOwnedGames</code>) o XML. <strong>Se procesa en tu navegador</strong> y solo lee esos archivos de texto pequeños (nunca los GB de tus juegos ni credenciales).</span>
+                </div>
+                <div class="lib-dz-btns">
+                  <label class="btn emerald sm file-btn">
+                    Elegir carpeta <code>steamapps</code>
+                    <input type="file" id="libFolderInput" webkitdirectory directory multiple hidden />
+                  </label>
+                  <label class="btn primary sm file-btn">
+                    Elegir archivo(s) (.vdf / .acf / .json)
+                    <input type="file" id="libFilesInput" accept=".vdf,.acf,.json,.xml,.txt,.csv" multiple hidden />
+                  </label>
+                </div>
+                <div class="lib-paths-hint">
+                  <span><strong>Instalados (todos los discos):</strong> <code>C:\Program Files (x86)\Steam\steamapps\libraryfolders.vdf</code></span>
+                  <span><strong>Historial completo jugado:</strong> <code>C:\Program Files (x86)\Steam\userdata\&lt;tu_ID&gt;\config\localconfig.vdf</code></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MÉTODO 3: STEAM WEB API OFICIAL -->
+            <div id="libMethodApi" class="lib-method-pane" hidden>
+              <div class="lib-api-grid">
+                <div class="form-field">
+                  <label for="libSteamProfileInput">Tu perfil de Steam (URL, nombre <code>/id/</code> o <code>SteamID64</code>)</label>
+                  <input id="libSteamProfileInput" type="text" placeholder="ej. https://steamcommunity.com/id/mi_perfil o 7656119..." autocomplete="off" />
+                </div>
+                <div class="form-field">
+                  <label for="libSteamApiKeyInput">Steam Web API Key gratuita (<a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener noreferrer" class="inline-link-btn">obtener gratis en Steam ↗</a>)</label>
+                  <input id="libSteamApiKeyInput" type="password" placeholder="32 caracteres hex (NO es tu contraseña)" autocomplete="off" />
+                </div>
+                <div class="lib-api-action">
+                  <button type="button" id="libSyncApiBtn" class="btn primary">Sincronizar biblioteca</button>
+                </div>
+              </div>
+              <div class="inline-callout" style="margin-top:10px;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <div>
+                  <strong>Privacidad y requisito oficial de Valve:</strong>
+                  <span>Valve cerró el acceso anónimo a <code>/games?xml=1</code>, por lo que para listar juegos <em>no instalados</em> en remoto se requiere tu API key gratuita de solo lectura y tener <a href="https://steamcommunity.com/my/edit/settings" target="_blank" rel="noopener noreferrer" class="inline-link-btn">Detalles de los juegos en Público ↗</a>. RetroDepot <strong>nunca guarda tu API key</strong> ni en base de datos ni en disco.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AÑADIR MANUAL RÁPIDO -->
+            <div class="lib-manual-bar">
+              <span class="wsb-label">¿Añadir juegos rápidos?</span>
+              <input id="libManualInput" class="input-sm" type="text" placeholder="Pega uno o varios AppIDs o URLs de Steam (ej. 105600, 945360, 367520)" />
+              <button type="button" id="libManualAddBtn" class="btn ghost sm">+ Añadir</button>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Tus juegos detectados <span id="libShowingCount" class="count-pill">0</span></h3>
+                <p class="panel-sub">Pulsa cualquier juego para abrir sus ramas y versiones históricas listas para descargar. También verás la etiqueta <strong>✓ Mío</strong> en <em>Catálogo</em> y <em>Explorar</em>.</p>
+              </div>
+              <div class="panel-actions">
+                <input id="libSearchInput" class="input-sm catalog-search" type="text" placeholder="Buscar en mis juegos..." />
+                <select id="libSortSelect" class="input-sm" aria-label="Ordenar biblioteca">
+                  <option value="versions">Orden: Más versiones antiguas</option>
+                  <option value="installed">Instalados primero</option>
+                  <option value="playtime">Más jugados (horas)</option>
+                  <option value="size">Mayor tamaño</option>
+                  <option value="az">Alfabético (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="segmented catalog-filters" id="libFilterGroup" role="group" aria-label="Filtrar biblioteca">
+              <button class="seg-btn active" data-lib-filter="all">Todos</button>
+              <button class="seg-btn" data-lib-filter="versions">Con versiones listas</button>
+              <button class="seg-btn" data-lib-filter="installed">Instalados</button>
+              <button class="seg-btn" data-lib-filter="uninstalled">Sin instalar</button>
+              <button class="seg-btn" data-lib-filter="code">Con código beta</button>
+            </div>
+
+            <div id="libraryGamesGrid" class="catalog-grid"></div>
+          </section>
+        </section>
+
+        <!-- ================= VISTA 1B: CATÁLOGO Y CÓDIGOS ================= -->
+        <section id="view-catalog" class="view">
+          <div class="catalog-stats-row five" id="catalogStatsRow">
+            <div class="stat-pill"><strong id="catStatIndex">204.134</strong><span>Juegos Steam indexados</span></div>
+            <div class="stat-pill ok"><strong id="catStatGames">1.126</strong><span>Con versiones listas</span></div>
+            <div class="stat-pill ok"><strong id="catStatVersions">2.795</strong><span>Versiones precargadas</span></div>
+            <div class="stat-pill"><strong id="catStatManifests">7.420</strong><span>Manifiestos (depot+gid)</span></div>
+            <div class="stat-pill warn"><strong id="catStatCodes">5</strong><span>Códigos beta oficiales</span></div>
+          </div>
+
+          <section class="panel-card">
+            <div class="cat-mode-tabs" role="tablist" aria-label="Modo de catálogo">
+              <button type="button" class="cat-mode-tab active" data-cat-tab="verified" role="tab" aria-selected="true">
+                Con versiones precargadas <span id="tabVerifiedCount" class="count-pill">1.126</span>
+              </button>
+              <button type="button" class="cat-mode-tab" data-cat-tab="directory" role="tab" aria-selected="false">
+                Todos los juegos de Steam <span id="tabDirectoryCount" class="count-pill">204.134</span>
+              </button>
+            </div>
+
+            <!-- SUBVISTA A: 1.126 JUEGOS CON VERSIONES HISTÓRICAS PRECARGADAS -->
+            <div id="catTabVerified">
+              <div class="panel-head wrap">
+                <div>
+                  <h3>Catálogo con versiones históricas listas <span id="catalogShowingCount" class="count-pill">1.126</span></h3>
+                  <p class="panel-sub"><strong>41</strong> con manifiestos ocultos de <em>SteamDB / guías</em> + <strong>1.085</strong> con ramas anteriores oficiales de <em>Valve Steam PICS</em> (descarga en 1 clic). <button type="button" id="catalogGuideLinkBtn" class="inline-link-btn">¿No ves la versión que buscas? Aprende a encontrarla →</button></p>
+                </div>
+                <div class="panel-actions">
+                  <input id="catalogSearchInput" class="input-sm catalog-search" type="text" placeholder="Buscar juego o versión (ej. terraria, 1.4.5.1, factorio)..." />
+                  <select id="catalogGenreSelect" class="input-sm" aria-label="Filtrar por género">
+                    <option value="all">Género: Todos</option>
+                    <option value="Acción">Acción</option>
+                    <option value="Aventura">Aventura</option>
+                    <option value="RPG">RPG</option>
+                    <option value="Estrategia">Estrategia</option>
+                    <option value="Simulación">Simulación</option>
+                    <option value="Sandbox">Sandbox</option>
+                    <option value="Supervivencia">Supervivencia</option>
+                    <option value="Roguelike">Roguelike</option>
+                    <option value="FPS">FPS</option>
+                    <option value="Carreras">Carreras</option>
+                    <option value="Deportes">Deportes</option>
+                    <option value="Terror">Terror</option>
+                    <option value="Puzle">Puzle</option>
+                    <option value="Casual">Casual</option>
+                    <option value="Indie">Indie</option>
+                    <option value="VR">VR</option>
+                  </select>
+                  <select id="catalogSortSelect" class="input-sm" aria-label="Ordenar catálogo">
+                    <option value="featured">Orden: Destacados</option>
+                    <option value="versions">Más versiones</option>
+                    <option value="az">Alfabético (A–Z)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="segmented catalog-filters" id="catalogFilterGroup" role="group" aria-label="Filtrar catálogo">
+                <button class="seg-btn active" data-cat-filter="all">Todos</button>
+                <button class="seg-btn owned-seg" data-cat-filter="owned">✓ Mis juegos (<span id="catOwnedFilterCount">0</span>)</button>
+                <button class="seg-btn" data-cat-filter="steamdb">Ocultas (SteamDB)</button>
+                <button class="seg-btn" data-cat-filter="pics">Ramas Steam PICS</button>
+                <button class="seg-btn" data-cat-filter="Mods">Mods</button>
+                <button class="seg-btn" data-cat-filter="Speedrun">Speedrun</button>
+                <button class="seg-btn" data-cat-filter="Clásica">Clásicas</button>
+                <button class="seg-btn" data-cat-filter="multi">Multi-OS</button>
+                <button class="seg-btn" data-cat-filter="code">Con código beta</button>
+              </div>
+              <div id="catalogGamesGrid" class="catalog-grid"></div>
+              <div id="catalogPager" class="catalog-pager" hidden>
+                <span id="catalogPagerInfo" class="muted"></span>
+                <div class="catalog-pager-btns">
+                  <button id="catalogLoadMoreBtn" class="btn ghost sm">Cargar 96 más</button>
+                  <button id="catalogShowAllBtn" class="btn primary sm">Mostrar todos</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBVISTA B: DIRECTORIO COMPLETO OFICIAL (204.134 JUEGOS REALES DE STEAM) -->
+            <div id="catTabDirectory" hidden>
+              <div class="panel-head wrap">
+                <div>
+                  <h3>Directorio completo de Steam <span id="dirShowingCount" class="count-pill">204.134</span></h3>
+                  <p class="panel-sub">Índice local de <strong>204.134 juegos reales de Steam</strong> (actualizado a 2026-12-06, <code>IStoreService</code>). Al pulsar cualquiera, RetroDepot consulta en directo sus ramas y depots en Valve PICS (los manifiestos ocultos antiguos se consultan vía SteamDB o <em>Importar lista</em>).</p>
+                </div>
+                <div class="panel-actions">
+                  <input id="dirSearchInput" class="input-sm catalog-search" type="text" placeholder="Buscar en los 204.134 juegos por nombre o AppID..." />
+                  <select id="dirSortSelect" class="input-sm" aria-label="Ordenar directorio">
+                    <option value="verified">Con versiones primero</option>
+                    <option value="appid">AppID (clásicos primero)</option>
+                    <option value="newest">AppID (más nuevos)</option>
+                    <option value="az">Alfabético (A–Z)</option>
+                    <option value="za">Alfabético (Z–A)</option>
+                  </select>
+                  <div class="segmented" id="dirLayoutGroup" role="group" aria-label="Vista">
+                    <button type="button" class="seg-btn active" data-dir-layout="list">Lista rápida</button>
+                    <button type="button" class="seg-btn" data-dir-layout="cards">Portadas</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="dirLetterBar" class="letter-bar" aria-label="Filtrar por letra inicial"></div>
+
+              <div class="dir-pager-bar">
+                <span id="dirPagerInfo" class="muted">Cargando directorio...</span>
+                <div class="dir-pager-controls">
+                  <button type="button" id="dirPrevBtn" class="btn ghost sm" disabled>← Anterior</button>
+                  <label class="dir-jump-lbl">Pág. <input id="dirPageInput" type="number" min="1" value="1" class="input-sm dir-page-input" /> <span id="dirTotalPages">/ 1</span></label>
+                  <button type="button" id="dirNextBtn" class="btn ghost sm" disabled>Siguiente →</button>
+                </div>
+              </div>
+
+              <div id="dirResultsWrap" class="dir-list"></div>
+
+              <div class="dir-pager-bar bottom">
+                <span id="dirPagerInfoBot" class="muted"></span>
+                <div class="dir-pager-controls">
+                  <button type="button" id="dirPrevBtnBot" class="btn ghost sm" disabled>← Anterior</button>
+                  <button type="button" id="dirNextBtnBot" class="btn ghost sm" disabled>Siguiente →</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card" id="betaCodesSection">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Códigos oficiales de betas privadas (publicados por desarrolladores)</h3>
+                <p class="panel-sub">Directorio de contraseñas públicas que los propios estudios comparten para ramas de prueba o versiones legadas en Steam → <em>Propiedades → Betas</em>.</p>
+              </div>
+            </div>
+
+            <div class="inline-callout honest-beta-note">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+              <div>
+                <strong>¿Por qué RetroDepot NO genera códigos secretos de ramas privadas?</strong>
+                <span>Las contraseñas de ramas privadas de Steam se verifican en los servidores de Valve y no siguen ninguna fórmula generable. Inventar, adivinar o descifrar códigos privados es técnicamente inviable y constituye acceso no autorizado. Aquí solo recopilamos <strong>códigos oficiales públicos</strong> y te damos el generador de comandos <code>-branchpassword</code> si ya dispones de un código entregado por el estudio.</span>
+              </div>
+            </div>
+
+            <div id="catalogBetaCodesGrid" class="beta-codes-grid"></div>
+
+            <div class="own-code-box">
+              <div class="own-code-head">
+                <strong>¿Ya tienes un código oficial privado?</strong>
+                <span class="muted">Genera al instante el comando de <code>DepotDownloader</code> con <code>-branchpassword</code> (no se guarda en ningún servidor externo).</span>
+              </div>
+              <div class="own-code-form">
+                <input id="ownCodeAppId" type="text" class="mono-input input-sm" placeholder="AppID (ej. 892970)" />
+                <input id="ownCodeBranch" type="text" class="mono-input input-sm" placeholder="Rama (ej. public-test)" />
+                <input id="ownCodePass" type="text" class="mono-input input-sm" placeholder="Código oficial del dev" />
+                <button id="ownCodeQueueBtn" class="btn primary sm">Añadir a Cola →</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================= VISTA 3: MIS PERFILES ================= -->
+        <section id="view-profiles" class="view">
+          <div class="panel-card">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Perfiles de versiones guardados</h3>
+                <p class="panel-sub">Almacenados localmente en SQLite. Incluye 3 perfiles reales verificados con Valve PICS para probar al instante.</p>
+              </div>
+              <div class="panel-actions">
+                <button id="exportProfilesBtn" class="btn ghost sm">Exportar JSON</button>
+                <label class="btn ghost sm file-label">
+                  Importar JSON
+                  <input type="file" id="importProfilesInput" accept="application/json,.json" hidden />
+                </label>
+              </div>
+            </div>
+            <div id="profilesGrid" class="profiles-grid"></div>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 4: PROTECCIÓN ACF ================= -->
+        <section id="view-acf" class="view">
+          <div class="acf-grid">
+            <section class="panel-card">
+              <div class="panel-head wrap">
+                <div>
+                  <h3>Inspector y parcheador de <code>appmanifest_*.acf</code></h3>
+                  <p class="panel-sub">Sube o pega el archivo de tu carpeta <code>steamapps/</code> para comprobar su estado y evitar que Steam sobreescriba tu downgrade.</p>
+                </div>
+                <div class="panel-actions">
+                  <button id="loadSampleAcfBtn" class="btn ghost sm">Cargar ejemplo</button>
+                  <label class="btn primary sm file-label">
+                    Abrir archivo .acf
+                    <input type="file" id="acfFileInput" accept=".acf,.vdf,.txt" hidden />
+                  </label>
+                </div>
+              </div>
+              <textarea id="acfTextarea" class="mono-input acf-editor" rows="15" placeholder='Pega aquí el contenido de C:\Program Files (x86)\Steam\steamapps\appmanifest_367520.acf ...'></textarea>
+              <div class="acf-actions-row">
+                <button id="analyzeAcfBtn" class="btn primary">Analizar manifiesto</button>
+                <button id="downloadPatchedAcfBtn" class="btn emerald" disabled>Descargar .acf corregido</button>
+                <button id="clearAcfBtn" class="btn ghost">Limpiar</button>
+              </div>
+            </section>
+
+            <section class="panel-card">
+              <div class="panel-head">
+                <div>
+                  <h3>Diagnóstico y comandos de bloqueo</h3>
+                  <p class="panel-sub">Pon el archivo en <strong>solo lectura</strong> después de copiar los archivos de la versión anterior.</p>
+                </div>
+              </div>
+
+              <div class="quick-acf-appid">
+                <label for="quickAcfId">Generador rápido por AppID:</label>
+                <input id="quickAcfId" type="text" value="367520" class="mono-input input-sm" placeholder="ej. 489830" />
+                <button id="quickAcfBtn" class="btn ghost sm">Actualizar comandos</button>
+              </div>
+
+              <div id="acfResultBox" class="acf-result" hidden></div>
+
+              <div id="acfLockCommands" class="lock-commands"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ================= VISTA 5: NO EN STEAM / GUÍAS ================= -->
+        <section id="view-guides" class="view">
+          <section class="panel-card">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Cómo encontrar una versión que NO sale en la lista (paso a paso)</h3>
+                <p class="panel-sub">Valve no ofrece API pública con el historial de parches antiguos. Con este método encuentras el <code>ManifestID</code> real de <strong>cualquier juego y cualquier año</strong> en menos de 2 minutos.</p>
+              </div>
+              <button type="button" id="guidesOpenModalBtn" class="btn primary sm">Abrir guía interactiva</button>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <span class="step-num">01</span>
+                <h4>Averigua la fecha exacta del parche</h4>
+                <p>Busca el juego en <strong>Explorar y Depots</strong> y abre <em>Notas de parche ↗</em> (SteamDB Patchnotes) o su wiki para anotar el día en que salió la versión (ej. Among Us <code>2021.6.30</code> salió el <strong>7 jul 2021</strong>).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">02</span>
+                <h4>Inicia sesión gratis en SteamDB</h4>
+                <p>Abre <em>Historial ↗</em> en el depot principal (ej. <code>945361</code>). <strong>Clave:</strong> sin sesión SteamDB solo enseña los <strong>últimos 10 manifiestos</strong>; pulsa el botón verde <em>Sign in through Steam</em> (oficial OpenID de Valve, de solo lectura) para desplegar <strong>todo</strong> el historial desde el día 1.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">03</span>
+                <h4>Copia el ManifestID (o la tabla entera)</h4>
+                <p>En la fila de esa fecha copia el número largo de 17–19 dígitos (ej. <code>3510344350358296660</code>), o cambia <em>Copy format</em> a <strong>Steam console</strong> para copiar <code>download_depot ...</code>. En juegos con varios depots (base + exe + idioma), copia la misma fecha en cada uno.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">04</span>
+                <h4>Pégalo en RetroDepot (se guarda para siempre)</h4>
+                <p>Pulsa <strong>+ Añadir versión</strong> (para 1 parche) o <strong>Importar lista</strong> (para pegar una tabla entera de SteamDB o guía). Se guarda en tu base de datos SQLite local como tarjeta descargable en 1 clic.</p>
+              </div>
+            </div>
+
+            <div class="manifest-finder-box">
+              <div class="mf-head">
+                <strong>Asistente de búsqueda rápida de versiones no listadas</strong>
+                <span class="muted">Escribe el nombre o AppID del juego y la versión que necesitas para abrir búsquedas directas:</span>
+              </div>
+              <div class="mf-form">
+                <input id="mfAppInput" type="text" class="input-sm" placeholder="AppID o juego (ej. 945360 o Among Us)" value="945360" />
+                <input id="mfVerInput" type="text" class="input-sm mono-input" placeholder="Versión o año (ej. 2021.6.30)" value="2021.6.30" />
+                <button type="button" id="mfUpdateBtn" class="btn primary sm">Generar enlaces</button>
+              </div>
+              <div id="mfLinksRow" class="mf-links"></div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Guardar tu cuenta en <code>C:\Games\RetroDepot\cuenta_steam.cfg</code> (sin repetir QR)</h3>
+                <p class="panel-sub">Escanea el código QR de Steam <strong>una sola vez</strong> y descárgalo todo sin volver a sacar el móvil.</p>
+              </div>
+              <a href="/api/download/account-setup-bat" class="btn emerald sm" download="Configurar_Cuenta_Steam.bat">Descargar Configurar_Cuenta_Steam.bat</a>
+            </div>
+            <div class="steps-grid three-cols">
+              <div class="step-card">
+                <span class="step-num">A</span>
+                <h4>Archivo ligero y sin contraseñas</h4>
+                <p>Los scripts crean automáticamente <code>C:\Games\RetroDepot\cuenta_steam.cfg</code> guardando <strong>solo tu usuario de inicio de sesión</strong> (en minúsculas). <strong>Nunca</strong> se escribe ni se guarda tu contraseña.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">B</span>
+                <h4>Token oficial compartido</h4>
+                <p>Todos los scripts usan el mismo <code>C:\Games\RetroDepot\depotdownloader_bin\DepotDownloader.exe</code>, que guarda el <em>refresh token</em> oficial revocable de Valve en <code>account.config</code> (<em>.NET IsolatedStorage</em>).</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">C</span>
+                <h4>Cambiar cuenta o cerrar sesión</h4>
+                <p>Abre <code>Configurar_Cuenta_Steam.bat</code> → opción <strong>[4] Cerrar sesión local</strong> (o borra <code>cuenta_steam.cfg</code>). También puedes revocar el token en cualquier momento desde <em>Steam → Seguridad → Desautorizar dispositivos</em>.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Cómo aplicar la versión descargada y evitar que Steam la borre</h3>
+                <p class="panel-sub">Método 100 % oficial para juegos que ya están en tu biblioteca de Steam.</p>
+              </div>
+            </div>
+            <div class="steps-grid">
+              <div class="step-card">
+                <span class="step-num">01</span>
+                <h4>Localiza el juego o AppID</h4>
+                <p>Búscalo en <strong>Explorar y Depots</strong>. Si fue retirado de la tienda pero lo compraste antes, escribe su <strong>AppID</strong> numérico directamente.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">02</span>
+                <h4>Elige rama o ManifestID</h4>
+                <p>Usa una tarjeta precargada, una rama legada oficial o un <code>ManifestID</code> copiado de SteamDB.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">03</span>
+                <h4>Ejecuta el script oficial</h4>
+                <p>Descarga <code>.ps1</code>, <code>.bat</code> o <code>.sh</code> y ejecútalo. En modo <strong>Cuenta guardada</strong> solo escaneas el QR la 1.ª vez.</p>
+              </div>
+              <div class="step-card">
+                <span class="step-num">04</span>
+                <h4>Sustituye y bloquea <code>.acf</code></h4>
+                <p>Cierra Steam, guarda copia de seguridad, copia los archivos a <code>steamapps/common/&lt;juego&gt;</code> y bloquea <code>appmanifest_&lt;ID&gt;.acf</code> en solo lectura.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Diagnosticador de errores frecuentes</h3>
+                <p class="panel-sub">Pulsa un síntoma para ver la causa real y cómo solucionarlo.</p>
+              </div>
+            </div>
+            <div class="diag-chips" id="diagChips"></div>
+            <div class="diag-panel" id="diagPanel"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>¿La versión fue eliminada por completo o el juego no está en Steam?</h3>
+                <p class="panel-sub">Recursos <strong>legales</strong> de preservación, parches oficiales e instaladores sin DRM. RetroDepot no enlaza a sitios de piratería ni cracks.</p>
+              </div>
+            </div>
+            <div class="legal-search-row">
+              <input id="altSearchInput" type="text" placeholder="Escribe el nombre de un juego (ej. Skyrim, Fallout 4, Doom, Spec Ops)..." value="Spec Ops: The Line" />
+              <button id="altSearchBtn" class="btn primary">Actualizar enlaces</button>
+            </div>
+            <div id="altLinksGrid" class="alt-grid"></div>
+          </section>
+        </section>
+
+        <!-- ================= VISTA 6: APP DE ESCRITORIO ================= -->
+        <section id="view-desktop" class="view">
+          <section class="desktop-hero">
+            <div class="desktop-hero-copy">
+              <span class="eyebrow">APLICACIÓN NATIVA INCLUIDA · PYTHON 3 STDLIB</span>
+              <h2>RetroDepot Desktop</h2>
+              <p>Ejecuta RetroDepot directamente en tu PC (Windows, Linux, Steam Deck o macOS) para detectar automáticamente tus bibliotecas de Steam, bloquear archivos <code>.acf</code> con un clic, instalar <code>DepotDownloader</code> oficial y lanzar descargas en tu terminal.</p>
+              <div class="desktop-cta-row">
+                <a href="/api/download/full-bundle" class="btn primary lg" download="RetroDepot-Completo.zip">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+                  Descargar Suite Completa (.zip)
+                </a>
+                <a href="/api/download/desktop-bundle" class="btn emerald lg" download="RetroDepot-Desktop.zip">Solo Escritorio (.zip)</a>
+                <a href="/api/download/account-setup-bat" class="btn ghost lg" download="Configurar_Cuenta_Steam.bat">Configurar_Cuenta_Steam.bat</a>
+                <a href="/api/download/desktop" class="btn ghost lg" download="retrodepot_desktop.py">.py suelto</a>
+              </div>
+              <p class="muted sm-p">La <strong>Suite Completa (.zip)</strong> incluye la App de Escritorio nativa + la App Web local, <code>Configurar_Cuenta_Steam.bat</code> (para guardar sesión en <code>C:\Games\RetroDepot\cuenta_steam.cfg</code> sin repetir QR), lanzadores <code>.bat</code> / <code>.sh</code> y manuales. Sin dependencias pip (solo Python 3.9+).</p>
+            </div>
+            <div class="desktop-features">
+              <div class="df-item"><span class="df-dot"></span><div><strong>Detección automática de Steam</strong><small>Lee <code>libraryfolders.vdf</code> y el registro de Windows en todas tus unidades.</small></div></div>
+              <div class="df-item"><span class="df-dot"></span><div><strong>Bloqueo ACF en 1 clic</strong><small>Activa/desactiva solo lectura nativamente (<code>attrib</code> / <code>chmod</code> / <code>chflags</code>).</small></div></div>
+              <div class="df-item"><span class="df-dot"></span><div><strong>Instalador oficial de DepotDownloader</strong><small>Descarga el binario de <code>github.com/SteamRE/DepotDownloader</code> para tu CPU.</small></div></div>
+              <div class="df-item"><span class="df-dot"></span><div><strong>Terminal interactiva segura</strong><small>Autenticación QR o Steam Guard directa con Valve; cero contraseñas en la GUI.</small></div></div>
+            </div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head wrap">
+              <div>
+                <h3>Binarios oficiales de <code>SteamRE/DepotDownloader</code></h3>
+                <p class="panel-sub" id="ddReleaseSubtitle">Consultando última release oficial en GitHub...</p>
+              </div>
+              <a id="ddReleaseGithubLink" href="https://github.com/SteamRE/DepotDownloader/releases" target="_blank" rel="noopener noreferrer" class="btn ghost sm">Ver en GitHub ↗</a>
+            </div>
+            <div id="ddAssetsGrid" class="assets-grid"></div>
+          </section>
+
+          <section class="panel-card">
+            <div class="panel-head">
+              <div><h3>Inicio rápido en tu sistema</h3></div>
+            </div>
+            <div class="os-guide-grid">
+              <div class="os-box">
+                <h4>Windows 10 / 11</h4>
+                <pre><code>1. Instala Python 3 desde python.org
+2. Descomprime RetroDepot-Desktop.zip
+3. Haz doble clic en Ejecutar_Windows.bat</code></pre>
+              </div>
+              <div class="os-box">
+                <h4>Linux / Steam Deck (Escritorio)</h4>
+                <pre><code>unzip RetroDepot-Desktop.zip
+cd RetroDepot-Desktop
+chmod +x ejecutar_linux_mac.sh
+./ejecutar_linux_mac.sh</code></pre>
+              </div>
+              <div class="os-box">
+                <h4>macOS (Apple Silicon / Intel)</h4>
+                <pre><code>brew install python-tk
+cd RetroDepot-Desktop
+python3 retrodepot_desktop.py</code></pre>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL: Entrada manual -->
+  <div id="manualModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="manualModalTitle">
+      <div class="modal-head">
+        <h3 id="manualModalTitle">Añadir entrada manual a la cola</h3>
+        <button class="icon-btn modal-close" data-close="manualModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body form-grid">
+        <div class="form-field full">
+          <label for="manMode">Tipo de entrada</label>
+          <select id="manMode">
+            <option value="manifest">DepotID + ManifestID histórico (cualquier versión pasada)</option>
+            <option value="branch">Rama completa / beta privada (-branch + clave opcional)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="manAppId">AppID *</label>
+          <input id="manAppId" type="text" class="mono-input" placeholder="ej. 489830" />
+        </div>
+        <div class="form-field">
+          <label for="manAppName">Nombre del juego</label>
+          <input id="manAppName" type="text" placeholder="ej. Skyrim SE" />
+        </div>
+        <div class="form-field" id="manDepotWrap">
+          <label for="manDepotId">DepotID *</label>
+          <input id="manDepotId" type="text" class="mono-input" placeholder="ej. 489831" />
+        </div>
+        <div class="form-field" id="manManifestWrap">
+          <label for="manManifestId">ManifestID (opcional)</label>
+          <input id="manManifestId" type="text" class="mono-input" placeholder="ej. 3660787314279169352" />
+        </div>
+        <div class="form-field" id="manBranchWrap" hidden>
+          <label for="manBranchName">Nombre de rama *</label>
+          <input id="manBranchName" type="text" class="mono-input" placeholder="ej. legacy_1.5.6" />
+        </div>
+        <div class="form-field" id="manBranchPwdWrap" hidden>
+          <label for="manBranchPwd">Clave de rama (opcional)</label>
+          <input id="manBranchPwd" type="text" class="mono-input" placeholder="Código beta del desarrollador" />
+        </div>
+        <div class="form-field full">
+          <label for="manLabel">Etiqueta / versión</label>
+          <input id="manLabel" type="text" placeholder="ej. Patch 1.5.97 base" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost modal-close" data-close="manualModal">Cancelar</button>
+        <button id="saveManualBtn" class="btn primary">Añadir a la cola</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Importar lote multi-línea -->
+  <div id="batchModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+      <div class="modal-head">
+        <h3 id="batchModalTitle">Importar lote de comandos (multi-línea)</h3>
+        <button class="icon-btn modal-close" data-close="batchModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body form-grid">
+        <div class="form-field full">
+          <label for="batchTextarea">Pega uno o varios comandos <code>download_depot</code>, <code>DepotDownloader</code> o tripletas <code>AppID DepotID ManifestID</code>:</label>
+          <textarea id="batchTextarea" rows="8" class="mono-input" placeholder="download_depot 489830 489831 3660787314279169352&#10;download_depot 489830 489832 2756691988703496654&#10;download_depot 489830 489833 5291801952219815735"></textarea>
+          <small class="field-hint">Detecta todas las líneas a la vez y las añade ordenadas a tu cola de descarga.</small>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost modal-close" data-close="batchModal">Cancelar</button>
+        <button id="confirmBatchBtn" class="btn primary">Detectar y añadir todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Guardar / editar perfil -->
+  <div id="profileModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <div class="modal-head">
+        <h3 id="profileModalTitle">Guardar perfil de versión</h3>
+        <button class="icon-btn modal-close" data-close="profileModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body form-grid">
+        <input type="hidden" id="profEditId" value="" />
+        <div class="form-field full">
+          <label for="profName">Nombre del perfil *</label>
+          <input id="profName" type="text" placeholder="ej. Skyrim SE 1.5.97 (mods SKSE)" />
+        </div>
+        <div class="form-field">
+          <label for="profVersion">Versión / rama</label>
+          <input id="profVersion" type="text" placeholder="ej. 1.5.97 · Build 4296065" />
+        </div>
+        <div class="form-field">
+          <label for="profTags">Etiquetas (separadas por coma)</label>
+          <input id="profTags" type="text" placeholder="Mods, Windows, Speedrun" />
+        </div>
+        <div class="form-field full">
+          <label for="profNotes">Notas personales</label>
+          <textarea id="profNotes" rows="3" placeholder="Por qué usas esta versión, compatibilidad de mods, etc."></textarea>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost modal-close" data-close="profileModal">Cancelar</button>
+        <button id="confirmSaveProfileBtn" class="btn primary">Guardar en SQLite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Añadir versión histórica personalizada -->
+  <div id="addVersionModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addVersionModalTitle">
+      <div class="modal-head">
+        <h3 id="addVersionModalTitle">Añadir versión histórica al catálogo local</h3>
+        <button class="icon-btn modal-close" data-close="addVersionModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body form-grid">
+        <div class="form-field">
+          <label for="hvVersion">Versión *</label>
+          <input id="hvVersion" type="text" class="mono-input" placeholder="ej. v1.4.5.1" />
+        </div>
+        <div class="form-field">
+          <label for="hvDate">Fecha (opcional)</label>
+          <input id="hvDate" type="text" class="mono-input" placeholder="ej. 2026-01-28" />
+        </div>
+        <div class="form-field">
+          <label for="hvOs">Sistema operativo</label>
+          <select id="hvOs">
+            <option value="windows">Windows</option>
+            <option value="linux">Linux / Steam Deck</option>
+            <option value="macos">macOS</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="hvLabel">Nota / descripción</label>
+          <input id="hvLabel" type="text" placeholder="ej. Hotfix sin bugs" />
+        </div>
+        <div class="form-field full">
+          <label for="hvCommand">Pega uno o varios comandos <code>download_depot</code> o pares <code>DepotID ManifestID</code> *</label>
+          <textarea id="hvCommand" rows="4" class="mono-input" placeholder="download_depot 105600 105601 8782376101177180433"></textarea>
+          <small class="field-hint">Se guardará en SQLite para que aparezca siempre en las tarjetas de este juego.</small>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost modal-close" data-close="addVersionModal">Cancelar</button>
+        <button id="confirmAddVersionBtn" class="btn primary">Guardar versión</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Importar lista masiva de versiones históricas -->
+  <div id="bulkVersionModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="bulkVersionModalTitle">
+      <div class="modal-head">
+        <h3 id="bulkVersionModalTitle">Importar lista completa de versiones (cualquier juego)</h3>
+        <button class="icon-btn modal-close" data-close="bulkVersionModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body form-grid">
+        <div class="form-field">
+          <label for="bulkDefaultDepot">DepotID por defecto (solo si la lista no incluye <code>download_depot</code>)</label>
+          <input id="bulkDefaultDepot" type="text" class="mono-input" placeholder="ej. 105601" />
+        </div>
+        <div class="form-field">
+          <label for="bulkDefaultOs">Sistema operativo</label>
+          <select id="bulkDefaultOs">
+            <option value="windows">Windows</option>
+            <option value="linux">Linux / Steam Deck</option>
+            <option value="macos">macOS</option>
+            <option value="multi">Multi-OS</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="bulkVersionText">Pega líneas de una guía de Steam, tabla Markdown, Reddit, Speedrun.com o SteamDB *</label>
+          <textarea id="bulkVersionText" rows="8" class="mono-input" placeholder="Ejemplos admitidos (uno por línea, hasta 200):&#10;v1.4.5.1 = download_depot 105600 105601 8782376101177180433&#10;v1.4.5.0: download_depot 105600 105601 2276312979028605664&#10;| v45 | 7637156099460715726 |&#10;v1.2.3.2 - 4033558537488248499"></textarea>
+          <small class="field-hint">Todas las versiones detectadas se guardarán permanentemente en tu base de datos SQLite local como tarjetas clicables para este juego.</small>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost modal-close" data-close="bulkVersionModal">Cancelar</button>
+        <button id="confirmBulkVersionBtn" class="btn primary">Detectar y guardar todas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Guía visual paso a paso para buscar versiones que no aparecen -->
+  <div id="findVersionModal" class="modal-backdrop" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="findVersionModalTitle">
+      <div class="modal-head">
+        <h3 id="findVersionModalTitle">Cómo buscar e importar una versión que no aparece</h3>
+        <button class="icon-btn modal-close" data-close="findVersionModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body find-guide-body">
+        <div id="fgContextBar" class="fg-context-bar">
+          <span>Juego actual: <strong id="fgGameName">—</strong></span>
+          <span class="mono-pill">AppID: <span id="fgAppId">—</span></span>
+          <span class="mono-pill" id="fgDepotPill">Depot principal: <span id="fgDepotId">—</span></span>
+        </div>
+
+        <div class="fg-steps">
+          <div class="fg-step">
+            <div class="fg-num">1</div>
+            <div class="fg-content">
+              <h4>Comprueba la fecha exacta del parche y abre el depot en SteamDB</h4>
+              <p>Las tablas de SteamDB ordenan las versiones por <strong>fecha</strong>, no por número de versión. Primero mira el día en que salió tu parche en <em>Notas de parche</em> y luego abre la pestaña <strong>Manifests</strong> del depot principal.</p>
+              <div class="fg-btn-row">
+                <a id="fgLinkPatchnotes" class="btn ghost sm" target="_blank" rel="noopener noreferrer">1A. Abrir Notas de parche ↗</a>
+                <a id="fgLinkManifests" class="btn primary sm" target="_blank" rel="noopener noreferrer">1B. Abrir Manifests en SteamDB ↗</a>
+                <a id="fgLinkDepots" class="btn ghost sm" target="_blank" rel="noopener noreferrer">Ver todos los Depots ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="fg-step highlight">
+            <div class="fg-num">2</div>
+            <div class="fg-content">
+              <h4>Inicia sesión en SteamDB para desbloquear TODAS las versiones antiguas</h4>
+              <p>Sin iniciar sesión, SteamDB <strong>oculta todo excepto los últimos 10 manifiestos</strong> (verás el mensaje <em>«Please sign in via Steam to view more entries»</em>). Pulsa el botón verde <strong>Sign in through Steam</strong> arriba a la derecha — es gratis, usa el inicio oficial OpenID de Valve (solo lectura) y SteamDB nunca ve tu contraseña.</p>
+            </div>
+          </div>
+
+          <div class="fg-step">
+            <div class="fg-num">3</div>
+            <div class="fg-content">
+              <h4>Copia el <code>ManifestID</code> (o selecciona varias filas de la tabla)</h4>
+              <p>Busca la fecha de tu parche. Puedes pulsar el icono de copiar (elige formato <em>Steam console</em> para obtener <code>download_depot</code>) o seleccionar directamente las filas de la tabla como en este ejemplo real:</p>
+              <div class="fg-mock-table">
+                <div class="fg-mt-head"><span>Seen Date</span><span>Relative</span><span>ManifestID</span></div>
+                <div class="fg-mt-row"><span>7 July 2021 – 16:00:00 UTC</span><span class="muted">v2021.6.30s</span><code>3510344350358296660</code></div>
+                <div class="fg-mt-row"><span>15 June 2021 – 17:44:00 UTC</span><span class="muted">v2021.6.15s</span><code>7234669263252285340</code></div>
+              </div>
+              <p class="fg-alt-label">¿No quieres iniciar sesión en SteamDB? También suelen publicarse en comunidades de mods y speedrun:</p>
+              <div class="fg-btn-row">
+                <a id="fgLinkGuides" class="wsb-link" target="_blank" rel="noopener noreferrer">Guías de Steam ↗</a>
+                <a id="fgLinkGoogle" class="wsb-link" target="_blank" rel="noopener noreferrer">Google: download_depot ↗</a>
+                <a id="fgLinkGithub" class="wsb-link" target="_blank" rel="noopener noreferrer">GitHub (listas JSON / mods) ↗</a>
+                <a id="fgLinkSpeedrun" class="wsb-link" target="_blank" rel="noopener noreferrer">Speedrun.com ↗</a>
+                <a id="fgLinkPcgw" class="wsb-link" target="_blank" rel="noopener noreferrer">PCGamingWiki ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="fg-step">
+            <div class="fg-num">4</div>
+            <div class="fg-content">
+              <h4>Pégalo aquí en RetroDepot — se guarda para siempre</h4>
+              <p>RetroDepot detecta automáticamente comandos <code>download_depot</code>, líneas de <code>DepotDownloader</code>, tablas Markdown y <strong>tablas copiadas tal cual desde SteamDB</strong>.</p>
+              <div class="fg-btn-row">
+                <button type="button" id="fgActionAddOne" class="btn ghost sm">+ Añadir 1 versión</button>
+                <button type="button" id="fgActionImportBulk" class="btn emerald sm">Importar tabla de SteamDB →</button>
+                <button type="button" id="fgActionQuickPaste" class="btn ghost sm">Pegar en cola rápida</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inline-callout" style="margin-top:12px;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <div>
+            <strong>Truco para juegos grandes con varios depots (ej. Skyrim, Cyberpunk 2077):</strong>
+            <span>Algunos juegos separan <em>datos base</em>, <em>ejecutable (.exe)</em> e <em>idioma</em> en depots distintos. Si un juego tiene más de un depot principal, pega el <code>ManifestID</code> de la misma fecha en cada uno antes de añadir a la cola.</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn ghost" id="fgOpenFullGuidesBtn">Ir a sección Guías completa</button>
+        <button class="btn primary modal-close" data-close="findVersionModal">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Aviso legal / seguridad -->
+  <div id="legalModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="modal-head">
+        <h3 id="legalModalTitle">Alcance legal y seguridad de cuenta</h3>
+        <button class="icon-btn modal-close" data-close="legalModal" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body legal-copy">
+        <p><strong>1. Solo juegos de tu propiedad:</strong> RetroDepot genera comandos para la consola oficial de Steam (<code>download_depot</code>) y el cliente abierto <code>SteamRE/DepotDownloader</code>. Los servidores de Valve comprueban siempre que tu cuenta posee la licencia del juego.</p>
+        <p><strong>2. Sin piratería ni cracks:</strong> No descarga juegos sin licencia, no incluye desbloqueadores de manifiestos ni salta el DRM de Steam.</p>
+        <p><strong>3. Tus credenciales son solo tuyas:</strong> Esta aplicación nunca te pide tu contraseña de Steam ni la escribe en los scripts. Recomendamos usar el modo <code>-qr</code> para autenticar desde la app oficial de Steam en tu móvil.</p>
+        <p><strong>4. Manifests antiguos restringidos:</strong> Desde 2021 Steam requiere códigos de solicitud de manifiesto y, desde 2025, algunos editores restringen versiones históricas concretas incluso a propietarios. En esos casos, revisa la pestaña <em>No en Steam / Guías</em> para consultar alternativas legales (PCGamingWiki, GOG).</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn primary modal-close" data-close="legalModal">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

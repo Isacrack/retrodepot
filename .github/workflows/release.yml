@@ -1,0 +1,150 @@
+name: Build & Publish Releases (Windows & Linux)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Etiqueta de la Release (ej. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux:
+    name: Compilar ejecutable Linux (single-file)
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Compilar Linux (--onefile)
+        run: |
+          pyinstaller \
+            --onefile \
+            --clean \
+            --noconfirm \
+            --name Linux \
+            --hidden-import server \
+            --hidden-import script_gen \
+            --add-data "public:public" \
+            --add-data "desktop:desktop" \
+            --add-data "manifests_catalog.json:." \
+            --add-data "beta_codes_catalog.json:." \
+            --add-data "steam_games_index.tsv.gz:." \
+            --add-data "Configurar_Cuenta_Steam.bat:." \
+            --add-data "Iniciar_Web_Windows.bat:." \
+            --add-data "iniciar_web_linux_mac.sh:." \
+            --add-data "README.md:." \
+            retrodepot_app.py
+          chmod +x dist/Linux
+          ./dist/Linux --version
+          ls -lh dist/Linux
+
+      - name: Subir artefacto Linux
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux
+          path: dist/Linux
+
+  build-windows:
+    name: Compilar ejecutable Windows.exe (single-file)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Compilar Windows.exe (--onefile)
+        shell: pwsh
+        run: |
+          pyinstaller `
+            --onefile `
+            --clean `
+            --noconfirm `
+            --name Windows `
+            --hidden-import server `
+            --hidden-import script_gen `
+            --hidden-import tkinter `
+            --hidden-import tkinter.ttk `
+            --add-data "public;public" `
+            --add-data "desktop;desktop" `
+            --add-data "manifests_catalog.json;." `
+            --add-data "beta_codes_catalog.json;." `
+            --add-data "steam_games_index.tsv.gz;." `
+            --add-data "Configurar_Cuenta_Steam.bat;." `
+            --add-data "Iniciar_Web_Windows.bat;." `
+            --add-data "iniciar_web_linux_mac.sh;." `
+            --add-data "README.md;." `
+            retrodepot_app.py
+          .\dist\Windows.exe --version
+          Get-Item .\dist\Windows.exe | Format-Table Name, Length
+
+      - name: Subir artefacto Windows
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-windows
+          path: dist/Windows.exe
+
+  publish-release:
+    name: Publicar GitHub Release
+    needs: [build-linux, build-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar artefactos compilados
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Calcular SHA256SUMS.txt
+        run: |
+          chmod +x artifacts/Linux
+          cd artifacts
+          sha256sum Windows.exe Linux > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -lh
+
+      - name: Crear / actualizar Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: RetroDepot ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          body: |
+            ## RetroDepot — Ejecutables independientes (sin instalar Python)
+
+            Descarga el archivo de tu sistema operativo:
+            - **`Windows.exe`** — Windows 10/11 (x64). Doble clic y se abre la app automáticamente en tu navegador. (Con `--desktop` abre la interfaz Tkinter.)
+            - **`Linux`** — Linux / Steam Deck (x86_64). Ejecuta `chmod +x Linux && ./Linux`.
+            - **`SHA256SUMS.txt`** — Huellas SHA-256 para verificar integridad.
+
+            ### Novedades incluidas
+            - **Mi Biblioteca Steam:** detección automática en tu PC (`libraryfolders.vdf`, `appmanifest_*.acf`, `localconfig.vdf`), subida desde navegador y sincronización vía Steam Web API oficial (sin contraseñas).
+            - **Cuenta guardada (`C:\Games\RetroDepot\cuenta_steam.cfg`):** QR solo la 1.ª vez con `DepotDownloader.exe` compartido y asistente `Configurar_Cuenta_Steam.bat` (jamás guarda contraseñas).
+            - **204.134 juegos reales de Steam** indexados + **1.126 con versiones históricas precargadas** (`2.795` versiones / `7.420` manifiestos, incluyendo **Among Us `v2021.6.30s`** entre 103 versiones y **Terraria `v1.4.5.1`**).
+            - **Guía interactiva paso a paso** para localizar e importar cualquier versión no listada desde SteamDB / guías.
+
+            > Solo utiliza protocolos oficiales de Valve (`SteamRE/DepotDownloader` y `download_depot`) para juegos que ya posees en tu cuenta de Steam.
+          files: |
+            artifacts/Windows.exe
+            artifacts/Linux
+            artifacts/SHA256SUMS.txt

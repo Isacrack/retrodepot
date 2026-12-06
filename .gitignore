@@ -1,0 +1,27 @@
+# Python / PyInstaller
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.spec
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Ejecutables locales compilados (se suben en GitHub Releases, no en Git)
+release_artifacts/
+*.exe
+
+# Datos locales del usuario y credenciales (NUNCA subir a Git)
+data/*.db
+data/*.db-journal
+data/*.db-wal
+retrodepot_data/
+cuenta_steam.cfg
+account.config
+.env
+*.env
+.DS_Store
+Thumbs.db
