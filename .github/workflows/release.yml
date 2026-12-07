@@ -115,11 +115,15 @@ jobs:
           path: artifacts
           merge-multiple: true
 
-      - name: Calcular SHA256SUMS.txt
+      - name: Calcular nombres y SHA256SUMS.txt
+        env:
+          REL_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: |
           chmod +x artifacts/Linux
+          mv artifacts/Windows.exe "artifacts/RetroDepot-${REL_TAG}-Windows.exe"
+          mv artifacts/Linux "artifacts/RetroDepot-${REL_TAG}-Linux"
           cd artifacts
-          sha256sum Windows.exe Linux > SHA256SUMS.txt
+          sha256sum "RetroDepot-${REL_TAG}-Windows.exe" "RetroDepot-${REL_TAG}-Linux" > SHA256SUMS.txt
           cat SHA256SUMS.txt
           ls -lh
 
@@ -133,11 +137,12 @@ jobs:
             ## RetroDepot — Ejecutables independientes (sin instalar Python)
 
             Descarga el archivo de tu sistema operativo:
-            - **`Windows.exe`** — Windows 10/11 (x64). Doble clic y se abre la app automáticamente en tu navegador. (Con `--desktop` abre la interfaz Tkinter.)
-            - **`Linux`** — Linux / Steam Deck (x86_64). Ejecuta `chmod +x Linux && ./Linux`.
+            - **`RetroDepot-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}-Windows.exe`** — Windows 10/11 (x64). Doble clic y se abre la app automáticamente en tu navegador. (Con `--desktop` abre la interfaz Tkinter.)
+            - **`RetroDepot-${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}-Linux`** — Linux / Steam Deck (x86_64). Ejecuta `chmod +x RetroDepot-*-Linux && ./RetroDepot-*-Linux`.
             - **`SHA256SUMS.txt`** — Huellas SHA-256 para verificar integridad.
 
             ### Novedades incluidas
+            - **Panel rápido al elegir versión:** código beta oficial en grande (cuando el estudio lo publicó), aviso *sin clave* para ramas públicas y botón 1-clic `steam://open/console` + `download_depot` para versiones históricas.
             - **Mi Biblioteca Steam:** detección automática en tu PC (`libraryfolders.vdf`, `appmanifest_*.acf`, `localconfig.vdf`), subida desde navegador y sincronización vía Steam Web API oficial (sin contraseñas).
             - **Cuenta guardada (`C:\Games\RetroDepot\cuenta_steam.cfg`):** QR solo la 1.ª vez con `DepotDownloader.exe` compartido y asistente `Configurar_Cuenta_Steam.bat` (jamás guarda contraseñas).
             - **204.134 juegos reales de Steam** indexados + **1.126 con versiones históricas precargadas** (`2.795` versiones / `7.420` manifiestos, incluyendo **Among Us `v2021.6.30s`** entre 103 versiones y **Terraria `v1.4.5.1`**).
@@ -145,6 +150,6 @@ jobs:
 
             > Solo utiliza protocolos oficiales de Valve (`SteamRE/DepotDownloader` y `download_depot`) para juegos que ya posees en tu cuenta de Steam.
           files: |
-            artifacts/Windows.exe
-            artifacts/Linux
+            artifacts/RetroDepot-*-Windows.exe
+            artifacts/RetroDepot-*-Linux
             artifacts/SHA256SUMS.txt

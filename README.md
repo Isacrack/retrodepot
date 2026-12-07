@@ -6,13 +6,13 @@ Suite en español (App Web local + App de Escritorio Tkinter, **cero dependencia
 
 ## Descarga rápida (Releases — un solo archivo)
 
-En la pestaña **Releases** del repositorio encontrarás los ejecutables independientes (no necesitas instalar Python):
+En la pestaña **Releases** del repositorio encontrarás los ejecutables independientes (no necesitas instalar Python) con formato **`RetroDepot-<version>-<SO>`**:
 
-- **`Windows.exe`** — Windows 10/11 (x64). Haz doble clic y se abrirá RetroDepot en tu navegador.
-- **`Linux`** — Linux / Steam Deck (x86_64):
+- **`RetroDepot-v1.0.1-Windows.exe`** — Windows 10/11 (x64). Haz doble clic y se abrirá RetroDepot en tu navegador.
+- **`RetroDepot-v1.0.1-Linux`** — Linux / Steam Deck (x86_64):
   ```bash
-  chmod +x Linux
-  ./Linux
+  chmod +x RetroDepot-v1.0.1-Linux
+  ./RetroDepot-v1.0.1-Linux
   ```
 
 ### Opciones útiles del ejecutable
