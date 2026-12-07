@@ -506,6 +506,7 @@
       renderManifestFinderLinks();
     }
     renderHistoricalVersions();
+    renderVersionSteamHelper(false);
 
     renderDepots();
   }
@@ -673,6 +674,246 @@
       .join("");
   }
 
+  function _userBetaKeyStorageKey(appId, branch) {
+    return `retrodepot_beta_code:${appId}:${branch}`;
+  }
+
+  function renderVersionSteamHelper(scrollIntoView = false) {
+    const box = $("versionSteamHelper");
+    const app = state.currentApp;
+    if (!box || !app) {
+      if (box) box.hidden = true;
+      return;
+    }
+
+    const aid = String(app.app_id);
+    const name = app.name || `App ${aid}`;
+    const steamDetailsUrl = `steam://nav/games/details/${aid}`;
+    const steamConsoleUrl = "steam://open/console";
+    const codes = app.official_beta_codes || [];
+
+    const findOfficialCode = (branchName) => {
+      const bn = String(branchName || "").trim().toLowerCase();
+      if (!bn) return null;
+      return (
+        codes.find((c) => String(c.branch || "").trim().toLowerCase() === bn) ||
+        codes.find((c) => c.status === "portal" && bn !== "public") ||
+        null
+      );
+    };
+
+    // Caso A: Versión histórica seleccionada (tarjeta en panel 2)
+    if (state.activeHistoricalId) {
+      const v = (app.historical_versions || []).find((x) => x.id === state.activeHistoricalId);
+      if (!v) {
+        box.hidden = true;
+        return;
+      }
+      const depEntries = Object.entries(v.depots || {});
+      const cmds = depEntries.map(([did, mid]) => `download_depot ${aid} ${did} ${mid}`);
+      const cmdText = cmds.join("\n");
+
+      // Comprobar si esta versión coincide exactamente con una rama oficial viva en Steam
+      const cleanVer = String(v.version || "").trim();
+      const matchedBranch = (app.branches || []).find(
+        (b) =>
+          b.name &&
+          b.name !== "public" &&
+          (b.name.toLowerCase() === cleanVer.toLowerCase() ||
+            `v${b.name.toLowerCase()}` === cleanVer.toLowerCase() ||
+            (v.label && v.label.toLowerCase().includes(`rama ${b.name.toLowerCase()}`)))
+      );
+      const offCode = matchedBranch ? findOfficialCode(matchedBranch.name) : findOfficialCode(cleanVer);
+      const otherActiveCodes = codes.filter((c) => c.status === "active" && (!offCode || c.code !== offCode.code));
+
+      box.hidden = false;
+      if (offCode && offCode.status === "active") {
+        box.className = "panel-card vsh-panel vsh-emerald";
+        box.innerHTML = `
+          <div class="vsh-head">
+            <div class="vsh-title-wrap">
+              <span class="vsh-badge ok">🔑 Código beta oficial de Steam</span>
+              <h3 class="vsh-title">${esc(name)} · ${esc(cleanVer)} (rama <code>${esc(offCode.branch)}</code>)</h3>
+              <p class="vsh-sub">${esc(offCode.description || "Código oficial publicado por el desarrollador para desbloquear esta versión dentro de Steam.")}</p>
+            </div>
+            <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+          </div>
+          <div class="vsh-code-box">
+            <div>
+              <div class="muted" style="font-size:11px;margin-bottom:2px;">Código de acceso privado (Steam → Propiedades → Betas):</div>
+              <div class="vsh-key-big">${esc(offCode.code)}</div>
+            </div>
+            <button type="button" class="btn emerald sm" data-vsh-copy="${esc(offCode.code)}" data-vsh-copy-msg="Código beta oficial copiado">Copiar código</button>
+          </div>
+          <ol class="vsh-steps">
+            <li>En Steam, haz clic derecho en <strong>${esc(name)}</strong> → <strong>Propiedades</strong> → pestaña <strong>Betas</strong>.</li>
+            <li>Pega <code>${esc(offCode.code)}</code> en <strong>Betas privadas</strong> y pulsa <strong>Comprobar código</strong>.</li>
+            <li>Elige la rama <code>${esc(offCode.branch)}</code> y Steam la descargará automáticamente.</li>
+          </ol>
+          <div class="vsh-actions">
+            <a class="btn ghost sm" href="${esc(steamDetailsUrl)}">Abrir juego en Steam ↗</a>
+            <button type="button" class="btn primary sm" data-vsh-queue-code="${esc(offCode.branch)}" data-vsh-code-val="${esc(offCode.code)}">Descargar con DepotDownloader (-branchpassword) →</button>
+          </div>`;
+      } else if (matchedBranch && !matchedBranch.pwdrequired) {
+        box.className = "panel-card vsh-panel vsh-emerald";
+        box.innerHTML = `
+          <div class="vsh-head">
+            <div class="vsh-title-wrap">
+              <span class="vsh-badge ok">✓ Directo en Steam (sin código privado)</span>
+              <h3 class="vsh-title">${esc(name)} · ${esc(cleanVer)} — rama oficial <code>${esc(matchedBranch.name)}</code></h3>
+              <p class="vsh-sub">Esta versión está publicada abiertamente por el desarrollador en Steam: <strong>no necesita contraseña ni clave privada</strong>.</p>
+            </div>
+            <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+          </div>
+          <ol class="vsh-steps">
+            <li>En Steam, clic derecho en <strong>${esc(name)}</strong> → <strong>Propiedades → Betas</strong>.</li>
+            <li>En <strong>Participación en betas</strong>, selecciona <code>${esc(matchedBranch.name)}</code> (deja el código vacío).</li>
+            <li>Steam cambiará a esa versión al instante.</li>
+          </ol>
+          <div class="vsh-actions">
+            <a class="btn emerald sm" href="${esc(steamDetailsUrl)}">Abrir juego en Steam ↗</a>
+            <button type="button" class="btn ghost sm" data-vsh-copy="${esc(matchedBranch.name)}" data-vsh-copy-msg="Nombre de rama copiado">Copiar rama</button>
+            <button type="button" class="btn primary sm" data-vsh-dl-hist="${esc(v.id)}">O descargar copia aparte (DepotDownloader) →</button>
+          </div>`;
+      } else {
+        const extraCodeHtml = otherActiveCodes.length
+          ? `<div class="vsh-note-small">ℹ Este juego sí tiene otro código beta oficial publicado: ${otherActiveCodes
+              .map(
+                (c) =>
+                  `rama <code>${esc(c.branch)}</code> → <code>${esc(c.code)}</code> <button type="button" class="inline-link-btn" data-vsh-copy="${esc(c.code)}" data-vsh-copy-msg="Código copiado">copiar</button>`
+              )
+              .join(" · ")}.</div>`
+          : "";
+        box.className = "panel-card vsh-panel";
+        box.innerHTML = `
+          <div class="vsh-head">
+            <div class="vsh-title-wrap">
+              <span class="vsh-badge info">⬇ Descarga desde Steam (sin clave beta privada)</span>
+              <h3 class="vsh-title">${esc(name)} · ${esc(cleanVer)}${v.date ? ` <span class="muted" style="font-weight:400;font-size:12.5px;">(${esc(v.date)})</span>` : ""}</h3>
+              <p class="vsh-sub">Esta versión es un <strong>parche histórico por ManifestID</strong>: <strong>no existe código/key privada</strong> en <em>«Propiedades → Betas»</em> porque el desarrollador no la publicó como rama beta (Steam nunca genera claves privadas para manifiestos antiguos). La forma más rápida directo en Steam es la <strong>Consola oficial</strong>:</p>
+            </div>
+            <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+          </div>
+          <div class="vsh-code-box">
+            <pre class="vsh-cmd-pre">${esc(cmdText)}</pre>
+            <button type="button" class="btn primary sm" data-vsh-copy="${esc(cmdText)}" data-vsh-copy-msg="Comando(s) download_depot copiados">Copiar comando${cmds.length > 1 ? "s" : ""}</button>
+          </div>
+          <div class="vsh-actions">
+            <a class="btn emerald sm" href="${esc(steamConsoleUrl)}">1. Abrir Consola de Steam ↗</a>
+            <button type="button" class="btn ghost sm" data-vsh-copy="${esc(cmdText)}" data-vsh-copy-msg="Comando(s) download_depot copiados">2. Copiar download_depot</button>
+            <button type="button" class="btn primary sm" data-vsh-dl-hist="${esc(v.id)}">3. Descargar con DepotDownloader (recomendado) →</button>
+            <a class="btn ghost sm" href="${esc(steamDetailsUrl)}">Ver juego en Steam ↗</a>
+          </div>
+          <div class="vsh-note-small">
+            💡 Pega el comando en la pestaña <strong>Console</strong> de Steam y pulsa Enter. Si Steam muestra <em>«Manifest not available»</em> (pasa con parches antiguos), usa el botón <strong>DepotDownloader</strong> (con tu sesión guardada en <code>C:\\Games\\RetroDepot\\cuenta_steam.cfg</code> sin repetir QR).
+          </div>
+          ${extraCodeHtml}`;
+      }
+      if (scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+
+    // Caso B: Rama seleccionada en panel 1 (ocultar si es 'public' por defecto para no saturar, salvo que pidan scroll)
+    const br = (app.branches || []).find((b) => b.name === state.currentBranch);
+    if (!br || (br.name === "public" && !scrollIntoView)) {
+      // Si el juego tiene un código oficial activo visible, dejarlo al banner; si no, ocultar hasta elegir versión
+      box.hidden = true;
+      return;
+    }
+
+    const offCode = findOfficialCode(br.name);
+    box.hidden = false;
+
+    if (offCode && offCode.status === "active") {
+      box.className = "panel-card vsh-panel vsh-emerald";
+      box.innerHTML = `
+        <div class="vsh-head">
+          <div class="vsh-title-wrap">
+            <span class="vsh-badge ok">🔑 Código beta oficial de Steam disponible</span>
+            <h3 class="vsh-title">${esc(name)} · Rama <code>${esc(br.name)}</code></h3>
+            <p class="vsh-sub">${esc(offCode.description || "Código oficial publicado por el desarrollador.")}</p>
+          </div>
+          <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+        </div>
+        <div class="vsh-code-box">
+          <div>
+            <div class="muted" style="font-size:11px;margin-bottom:2px;">Código de acceso privado oficial (Steam → Propiedades → Betas):</div>
+            <div class="vsh-key-big">${esc(offCode.code)}</div>
+          </div>
+          <button type="button" class="btn emerald sm" data-vsh-copy="${esc(offCode.code)}" data-vsh-copy-msg="Código beta oficial copiado">Copiar código</button>
+        </div>
+        <ol class="vsh-steps">
+          <li>Abre Steam → clic derecho en <strong>${esc(name)}</strong> → <strong>Propiedades → Betas</strong>.</li>
+          <li>Pega <code>${esc(offCode.code)}</code> en <strong>Betas privadas</strong> y pulsa <strong>Comprobar código</strong>.</li>
+          <li>Selecciona la rama <code>${esc(offCode.branch)}</code>.</li>
+        </ol>
+        <div class="vsh-actions">
+          <a class="btn ghost sm" href="${esc(steamDetailsUrl)}">Abrir juego en Steam ↗</a>
+          <button type="button" class="btn primary sm" data-vsh-queue-code="${esc(br.name)}" data-vsh-code-val="${esc(offCode.code)}">Usar con DepotDownloader (-branchpassword) →</button>
+        </div>`;
+    } else if (offCode && offCode.status === "portal") {
+      box.className = "panel-card vsh-panel vsh-amber";
+      box.innerHTML = `
+        <div class="vsh-head">
+          <div class="vsh-title-wrap">
+            <span class="vsh-badge warn">🔑 Clave en portal oficial del desarrollador</span>
+            <h3 class="vsh-title">${esc(name)} · Rama <code>${esc(br.name)}</code></h3>
+            <p class="vsh-sub">${esc(offCode.description || "El desarrollador entrega las claves de versiones legadas desde su portal oficial tras vincular tu cuenta Steam.")}</p>
+          </div>
+          <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+        </div>
+        <div class="vsh-actions">
+          <a class="btn primary sm" href="${esc(offCode.source_url)}" target="_blank" rel="noopener noreferrer">Obtener código en portal oficial ↗</a>
+          <a class="btn ghost sm" href="${esc(steamDetailsUrl)}">Abrir juego en Steam ↗</a>
+        </div>`;
+    } else if (br.pwdrequired) {
+      let savedOwn = "";
+      try {
+        savedOwn = localStorage.getItem(_userBetaKeyStorageKey(aid, br.name)) || "";
+      } catch {}
+      box.className = "panel-card vsh-panel vsh-amber";
+      box.innerHTML = `
+        <div class="vsh-head">
+          <div class="vsh-title-wrap">
+            <span class="vsh-badge warn">🔒 Rama privada (sin código público)</span>
+            <h3 class="vsh-title">${esc(name)} · Rama <code>${esc(br.name)}</code></h3>
+            <p class="vsh-sub">Esta rama está protegida con contraseña por el desarrollador y <strong>no existe ningún código público verificado</strong>. Valve comprueba las contraseñas en sus servidores, por lo que ninguna app puede verla ni generarla si el estudio no la publicó.</p>
+          </div>
+          <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+        </div>
+        <div class="vsh-own-row">
+          <input id="vshOwnCodeInput" class="input-sm" type="text" value="${esc(savedOwn)}" placeholder="Si tienes el código oficial del estudio (Discord/Patreon), pégalo aquí..." autocomplete="off" />
+          <button type="button" class="btn ghost sm" data-vsh-save-own="${esc(br.name)}">Guardar en este navegador</button>
+          <button type="button" class="btn primary sm" data-vsh-use-own="${esc(br.name)}">Usar (-branchpassword) →</button>
+        </div>
+        <div class="vsh-actions">
+          <a class="btn ghost sm" href="${esc(`https://www.google.com/search?q=${encodeURIComponent(`${name} steam beta code "${br.name}"`)}`)}" target="_blank" rel="noopener noreferrer">Buscar si el dev publicó el código ↗</a>
+          <a class="btn ghost sm" href="${esc(steamDetailsUrl)}">Abrir juego en Steam ↗</a>
+        </div>`;
+    } else {
+      box.className = "panel-card vsh-panel vsh-emerald";
+      box.innerHTML = `
+        <div class="vsh-head">
+          <div class="vsh-title-wrap">
+            <span class="vsh-badge ok">✓ Rama pública en Steam (no necesita código privado)</span>
+            <h3 class="vsh-title">${esc(name)} · Rama <code>${esc(br.name)}</code>${br.buildid ? ` <span class="muted" style="font-weight:400;font-size:12px;">Build ${esc(br.buildid)}</span>` : ""}</h3>
+            <p class="vsh-sub">${br.name === "public" ? "Es la versión actual por defecto en Steam (Participación en betas → Ninguna)." : "Puedes cambiar a esta versión directamente dentro de Steam sin contraseña ni consola:"}</p>
+          </div>
+          <button type="button" class="icon-btn" data-vsh-close="" aria-label="Ocultar">✕</button>
+        </div>
+        ${br.name !== "public" ? `<ol class="vsh-steps">
+          <li>En Steam, clic derecho en <strong>${esc(name)}</strong> → <strong>Propiedades → Betas</strong>.</li>
+          <li>En <strong>Participación en betas</strong>, elige <code>${esc(br.name)}</code> (no pide código).</li>
+        </ol>` : ""}
+        <div class="vsh-actions">
+          <a class="btn emerald sm" href="${esc(steamDetailsUrl)}">Abrir juego en Steam ↗</a>
+          <button type="button" class="btn ghost sm" data-vsh-copy="${esc(br.name)}" data-vsh-copy-msg="Nombre de rama copiado">Copiar rama</button>
+          <button type="button" class="btn primary sm" data-vsh-queue-code="${esc(br.name)}" data-vsh-code-val="">Descargar copia aparte (DepotDownloader) →</button>
+        </div>`;
+    }
+    if (scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
   function applyHistoricalVersion(histId, queueAndGo = false) {
     const app = state.currentApp;
     if (!app) return;
@@ -687,6 +928,7 @@
       state.selectedDepots.add(did);
     }
     renderHistoricalVersions();
+    renderVersionSteamHelper(!queueAndGo);
     renderDepots();
     if (queueAndGo) {
       let added = 0;
@@ -737,11 +979,16 @@
     $("branchesGrid").innerHTML = list
       .map((b) => {
         const active = b.name === state.currentBranch;
+        const offMatch = (app.official_beta_codes || []).find(
+          (c) => c.status === "active" && String(c.branch || "").trim().toLowerCase() === String(b.name || "").trim().toLowerCase()
+        );
         const badgeHtml = b.is_public
           ? `<span class="bc-badge pub">Actual</span>`
+          : offMatch
+          ? `<span class="bc-badge pub" title="Código oficial verificado: ${esc(offMatch.code)}">🔑 Código oficial</span>`
           : b.pwdrequired
-          ? `<span class="bc-badge locked">Clave</span>`
-          : `<span class="bc-badge legacy">Legada</span>`;
+          ? `<span class="bc-badge locked">Privada</span>`
+          : `<span class="bc-badge legacy">Sin clave</span>`;
         return `<button class="branch-card ${active ? "active" : ""}" data-branch="${esc(b.name)}">
           <div class="bc-top">
             <span class="bc-name" title="${esc(b.name)}">${esc(b.name)}</span>
@@ -2359,8 +2606,61 @@
       state.customManifests = {};
       renderBranches();
       renderHistoricalVersions();
+      renderVersionSteamHelper(true);
       renderDepots();
       toast(`Rama cambiada a '${state.currentBranch}'`);
+    });
+
+    // Eventos del asistente rápido de código beta / consola Steam
+    $("versionSteamHelper")?.addEventListener("click", (e) => {
+      if (e.target.closest("[data-vsh-close]")) {
+        $("versionSteamHelper").hidden = true;
+        return;
+      }
+      const cp = e.target.closest("[data-vsh-copy]");
+      if (cp) {
+        copyText(cp.dataset.vshCopy, cp.dataset.vshCopyMsg || "Copiado");
+        return;
+      }
+      const dlh = e.target.closest("[data-vsh-dl-hist]");
+      if (dlh) {
+        applyHistoricalVersion(dlh.dataset.vshDlHist, true);
+        return;
+      }
+      const qc = e.target.closest("[data-vsh-queue-code]");
+      if (qc && state.currentApp) {
+        queueBranchWithCode(
+          state.currentApp.app_id,
+          state.currentApp.name,
+          qc.dataset.vshQueueCode,
+          qc.dataset.vshCodeVal || ""
+        );
+        return;
+      }
+      const saveOwn = e.target.closest("[data-vsh-save-own]");
+      if (saveOwn && state.currentApp) {
+        const val = ($("vshOwnCodeInput")?.value || "").trim();
+        try {
+          const k = _userBetaKeyStorageKey(state.currentApp.app_id, saveOwn.dataset.vshSaveOwn);
+          if (val) localStorage.setItem(k, val);
+          else localStorage.removeItem(k);
+          toast(val ? "Código guardado solo en tu navegador" : "Código borrado", "ok");
+        } catch {}
+        return;
+      }
+      const useOwn = e.target.closest("[data-vsh-use-own]");
+      if (useOwn && state.currentApp) {
+        const val = ($("vshOwnCodeInput")?.value || "").trim();
+        if (!val) {
+          toast("Pega primero el código oficial de la rama privada.", "err");
+          $("vshOwnCodeInput")?.focus();
+          return;
+        }
+        try {
+          localStorage.setItem(_userBetaKeyStorageKey(state.currentApp.app_id, useOwn.dataset.vshUseOwn), val);
+        } catch {}
+        queueBranchWithCode(state.currentApp.app_id, state.currentApp.name, useOwn.dataset.vshUseOwn, val);
+      }
     });
 
     // Versiones históricas

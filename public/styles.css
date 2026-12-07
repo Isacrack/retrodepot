@@ -3417,5 +3417,144 @@ input[type="range"] {
   color: #fde68a;
 }
 
+/* ================= ASISTENTE DE VERSIÓN / CÓDIGO OFICIAL STEAM ================= */
+.vsh-panel {
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: linear-gradient(180deg, rgba(16, 35, 54, 0.94), rgba(11, 24, 38, 0.96));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.vsh-panel.vsh-emerald {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: linear-gradient(180deg, rgba(9, 46, 38, 0.72), rgba(11, 24, 38, 0.96));
+}
+.vsh-panel.vsh-amber {
+  border-color: rgba(245, 158, 11, 0.52);
+  background: linear-gradient(180deg, rgba(55, 38, 10, 0.55), rgba(11, 24, 38, 0.96));
+}
+.vsh-head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.vsh-head .icon-btn {
+  flex-shrink: 0;
+}
+.vsh-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vsh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+.vsh-badge.ok {
+  background: var(--emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+.vsh-badge.info {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #7dd3fc;
+}
+.vsh-badge.warn {
+  background: var(--amber-soft);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  color: #fde68a;
+}
+.vsh-title {
+  margin: 0;
+  font-size: 14.5px;
+  color: #ffffff;
+}
+.vsh-sub {
+  margin: 0;
+  font-size: 12.2px;
+  line-height: 1.5;
+  color: var(--text-sub);
+}
+.vsh-code-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: rgba(6, 13, 21, 0.78);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  margin: 10px 0;
+}
+.vsh-key-big {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #6ee7b7;
+  user-select: all;
+  word-break: break-all;
+}
+.vsh-cmd-pre {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.2px;
+  line-height: 1.55;
+  color: #bae6fd;
+  white-space: pre-wrap;
+  word-break: break-all;
+  user-select: all;
+  flex: 1 1 320px;
+}
+.vsh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.vsh-steps {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-sub);
+}
+.vsh-steps strong {
+  color: #e2e8f0;
+}
+.vsh-own-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.vsh-own-row .input-sm {
+  flex: 1 1 220px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.vsh-note-small {
+  margin-top: 8px;
+  font-size: 11.4px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+
 
 
